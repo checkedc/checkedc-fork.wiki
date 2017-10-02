@@ -57,6 +57,6 @@ We are posting detailed status updates on this page.
 * Sam Elliott finished his internship at MSR on April 7th and returned to Ras Bodik’s group at the University of Washington.
 * David Tarditi published an [implementation roadmap](https://github.com/Microsoft/checkedc-clang/wiki/Implementation-roadmap-and-plans) to the Checked C clang Wiki.  This lists the Checked C features that we intend to implement in a “Version 1” compiler and the order in which we plan to implement them.   The goal is to implement enough of the  language extension that it can be used for significant parts of real-world C code bases.
 
-### Research news:
-* Sam Elliott gave a MSR talk where he presented an evaluation of the changes to the converted Olden and PtrDist benchmarks to use  Checked C, as well as performance.   These results are quite preliminary given the small size of the benchmarks.  He found that about 10% of the code needed to be changed.   The performance results had some significant outliers, with slowdowns of up to 140%.  we'll need to investigate them.
+### Research news
+* Sam Elliott gave a MSR talk where he presented an evaluation of the changes to the converted Olden and PtrDist benchmarks to use  Checked C, as well as performance.   These results are quite preliminary given the small size of the benchmarks.  He found that about 10% of the code needed to be changed.   The performance results had a few benchmarks that were significant outliers, with slowdowns of up to 140%.  we'll need to investigate them.
 * Andrew Ruef and Mike Hicks continue to work on formalizing the Checked C semantics and properties of the semantics.
