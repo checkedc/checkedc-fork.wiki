@@ -34,3 +34,29 @@ We are posting detailed status updates on this page.
 * We submitted a paper on Checked C to the ACM Computer and Communications Security Conference, but it was not accepted.
 * We hope to submit another paper this fall to a different conference, with larger and improved benchmarks.
 
+## 2017 March 27 to 2017 May 7th
+
+### Implementation news
+* David Tarditi implemented runtime bounds checking for member bounds.  Reading or writing memory using an array_ptr obtained via a member access now is bounds checked.  This also includes member accesses to arrays in structs.  An interesting point about member arrays is that the bounds checking is at sub-object granularity (less than object allocation sizes).  This is something that approaches based on red zones do not do.
+* Sam Elliott implemented non-null checks for uses of array_ptrs to access memory.
+* Wonsub Kim implemented checked and unchecked scopes.   He also implemented the BOUNDS_CHECKED pragma.  The implementation includes parsing and enforcing restrictions in checked scopes on types (no unchecked pointers), cast operations (no casts to unchecked pointers) and uses of variable argument functions (not allowed in checked scopes).  He also changed the type produced by the address-of operators in checked blocks.
+* Jijoong Moon implemented IR support, parsing, and typechecking for relative alignment clauses in bounds declarations.
+* Jijoong Moon implemented IR support, parsing,  typechecking, and some static checking for dynamic_bounds_cast and assume_bounds_cast operators.
+* We now have reliable automated build tests running on Linux and Windows for Checked C, implemented by David Tarditi.  The automated build tests use Visual Studio Team Services. They  are run on every commit to the Checked C clang repo.  The tests include the Checked C tests, the clang regression test suite, and on Linux)the LLVM Nightly Test Suite   The tests on Windows are run on both x86 and x64.  The tests on Linux are run on x64.   David learned how to make parallel builds of clang using msbuild work well on Windows  [better controlling parallelism](https://github.com/Microsoft/checkedc-clang/wiki/Parallel-builds-of-clang-on-Windows.)
+* Test changes:
+    * Sam, Wonsub, and Jijoong finished converting 10 benchmarks from Olden and PtrDist to use Checked C.   The converted benchmarks are in the checkedc-llvm-test-suite repo (and built and run as part of the automated build testing).
+    * Tests have been written and committed for the new functionality from Wonsub and Jijoong.
+     * David Tarditi has put out a pull request for testing of runtime bounds check of member bounds, as well as reorganizing existing runtime tests of bounds checking.
+
+### Design news
+* The span type has been removed from version 0.6 of the language extension design.   The span types seems more like a library type than a fundamental concept of the Checked C extension. We may decide to add it back in the future.  For now, we have removed it until the need becomes clearer.
+* The address-of operator in checked scopes now produces an array_ptr type, not a ptr type.    Using a ptr type requires that the resulting pointer value be in bounds.   However, &(a[i]) is equivalent to &(*(a+i)), which the same as (a + i).  This is no requirement that a + i produce an in-bounds pointer.
+* David Tarditi wrote an initial [proposal](https://github.com/Microsoft/checkedc/issues/137)for adding nullable pointer to the Checked C extension.  This would reduce the number of required dynamic checks.  We decided to postpone further work on this in favor of getting a working compiler with runtime checking and until we had performance data to support adding this.
+
+### Project news
+* Sam Elliott finished his internship at MSR on April 7th and returned to Ras Bodik’s group at the University of Washington.
+* David Tarditi published an [implementation roadmap](https://github.com/Microsoft/checkedc-clang/wiki/Implementation-roadmap-and-plans) to the Checked C clang Wiki.  This lists the Checked C features that we intend to implement in a “Version 1” compiler and the order in which we plan to implement them.   The goal is to implement enough of the  language extension that it can be used for significant parts of real-world C code bases.
+
+### Research news:
+* Sam Elliott gave a MSR talk where he presented an evaluation of the changes to the converted Olden and PtrDist benchmarks to use  Checked C, as well as performance.   These results are quite preliminary given the small size of the benchmarks.  He found that about 10% of the code needed to be changed.   The performance results had some significant outliers, with slowdowns of up to 140%.  we'll need to investigate them.
+* Andrew Ruef and Mike Hicks continue to work on formalizing the Checked C semantics and properties of the semantics.
