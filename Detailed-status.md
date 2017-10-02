@@ -13,12 +13,12 @@ struct S {
    int arr checked[] : count(len);
 };
 ```
-The bounds specified by `count(len)` will be used to check memory accesses through `arr`.
+    The bounds specified by `count(len)` will be used to check memory accesses through `arr`.
 
 * Bug fixes:
    * Change the way that paths are computed in the Checked converter (commited by awruef)
-   * Fix incorrect logic for inserting casts into the clang AST at bounds-safe interfaces ([issue #369](https://github.com/Microsoft/checkedc-clang/issues/369)).
-    * Avoid duplicate error messages `T *` is cast to `ptr<T>` ([issue #242](https://github.com/Microsoft/checkedc-clang/issues/242)).
+   * Fix incorrect logic for inserting casts into the clang AST at bounds-safe interfaces ([issue 369](https://github.com/Microsoft/checkedc-clang/issues/369)).
+    * Avoid duplicate error messages `T *` is cast to `ptr<T>` ([issue 242](https://github.com/Microsoft/checkedc-clang/issues/242)).
     * Fix duplicate error message when initializer has an error ([issue 386](https://github.com/Microsoft/checkedc-clang/issues/386)).
     * Checked pointer types display incorrect in aka clauses for typedef'ed types ([issue 254](https://github.com/Microsoft/checkedc-clang/issues/254)).
 
