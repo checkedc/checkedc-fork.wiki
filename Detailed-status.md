@@ -1,5 +1,27 @@
 We are posting detailed status updates on this page.
 
+## 2017 Sept. 19 to 2017 Oct. 2
+
+### Implementation status
+* We now enforce that all uses of variables and functions with bounds-safe interfaces are treated as though they
+have checked types in checked scopes.  This means that _in checked scopes_, they have bounds checking and are subject to the same type restrictions as checked pointers.
+* We now check that call arguments have bounds when expected.
+* Use the declared bounds for an array if they are present, instead of using the bounds implied by the size of the array.  This allows us to check bounds for accesses to variable-length arrays at the ends of structures:
+```
+struct S {
+   int len;
+   int arr checked[] : count(len);
+};
+```
+The bounds specified by `count(len)` will be used to check memory accesses through `arr`.
+
+* Bug fixes:
+   * Change the way that paths are computed in the Checked converter (commited by awruef)
+   * Fix incorrect logic for inserting casts into the clang AST at bounds-safe interfaces ([issue #369](https://github.com/Microsoft/checkedc-clang/issues/369)).
+    * Avoid duplicate error messages `T *` is cast to `ptr<T>` ([issue #242](https://github.com/Microsoft/checkedc-clang/issues/242)).
+    * Fix duplicate error message when initializer has an error ([issue 386](https://github.com/Microsoft/checkedc-clang/issues/386)).
+    * Checked pointer types display incorrect in aka clauses for typedef'ed types ([issue 254](https://github.com/Microsoft/checkedc-clang/issues/254)).
+
 ## 2017 May 14 to 2017 Sept. 18
  
 ### Implementation news
