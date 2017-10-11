@@ -1,6 +1,6 @@
 # Overview
 
-Checked C is an extension to C adds checking to eliminate common low-level programming errors. C does not provide a way to guarantee that pointer and array accesses stay in bounds at run time. Checked C provides a way to guarantee that they do.   Detecting or preventing out-of-bounds memory accesses allows more secure and reliable programs to be written and improves programmer productivity.
+Checked C is an extension to C that adds checking to eliminate common low-level programming errors. C does not provide a way to guarantee that pointer and array accesses stay in bounds at run time. Checked C provides a way to guarantee that they do.   Detecting or preventing out-of-bounds memory accesses allows more secure and reliable programs to be written and improves programmer productivity.
 
 # Status 
 
