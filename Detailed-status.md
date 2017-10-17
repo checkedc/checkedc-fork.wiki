@@ -3,11 +3,11 @@ We are posting detailed status updates on this page.
 ## 2017 Oct. 3 to 2017 Oct. 16
 
 ### Implementation status
-* Completed parsing and typechecking for new Checked C null-terminated array types (`nt_checked`) and pointers to null-terminated arrays (`nt_array_ptr)`  This included implementing the implicit conversion rules between pointer types.  Most of the work involved extending the existing Checked C tests for array_ptrs to test nt_array_ptrs.
+* Completed parsing and type checking for new Checked C null-terminated array types (`nt_checked`) and pointers to null-terminated arrays (`nt_array_ptr)`  This included implementing the implicit conversion rules between pointer types.  Most of the work involved extending the existing Checked C tests for array_ptrs to test nt_array_ptrs.
 * Finish support for literals and initializers with checked types.  
     * In checked scopes, give string literals null-terminated array types.
     *  Allow string or array literals to convert implicitly to checked pointer types at assignments, function calls, and within initializers.  This includes allowing conversions to null-terminated pointers (the literal has to be null-terminated - we still need to implement that check - tracked by issue #397).
-    * Checked array initializers already mostly worked.  Fixed an issue where initializers for incomplete checked arrays did not work properly (`int [] checked arr = { 0, 1, 2, 3};`).   The type is supposed to be completed based on the number of elements in the initializer.  However, the checked property was being dropped when the array type was completed, causing a type checking complaint when the array variable was used in a checked scope.
+    * Checked array initializers already mostly worked.  Fixed an issue where initializers for incomplete checked arrays did not work properly (`int arr checked[] = { 0, 1, 2, 3};`).   The type is supposed to be completed based on the number of elements in the initializer.  However, the checked property was being dropped when the array type was completed, causing a type checking complaint when the array variable was used in a checked scope.
     * In checked scopes, require that the element types of compound array literals be checked (or have bounds-safe interfaces).
 * Disallow array_ptrs of function types.  Programmers should use ptrs to function types instead.  Functions have indeterminate sizes, so bounds checking does not make sense for them.
 * Improved the error messages for uses in checked scops of unchecked types in C-style casts.  For complex constructed types, it might not be clear what the problem is.  We now provide similar diagnostics to those provided for declarations and issue a note identifying the problematic type if it isn't obvious.
