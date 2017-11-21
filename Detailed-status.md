@@ -4,21 +4,21 @@ We are posting detailed status updates on this page.
 
 ### Implementation status
 Significant advances in the handling of null-terminated string and pointers and checking bounds declarations, as well as a complete set of checked headers for the  C standard library:
-* Renamed bound(none) to bounds(unknown). This terminology is clearer.
-* String literals with a checked type. In a checked scope, the types of string literals are changed to be "checked null-terminated array of character".  This allow them to be used in checked scopes; otherwise they would have type "unchecked array of character", which is not allowed.
-* Better interoperation of array literals with checked code.   Array literals can be implicitly converted to checked pointer types, when they occur in a context where an expression with checked pointer type is expected.
-* Implemented bounds checking null-terminated pointers.  The element just at the upper bounds can be read so that it can be checked for NUL.
+* Renamed `bound(none)` to `bounds(unknown)`. This terminology is clearer.
+* String literals with a checked type. In checked scopes, the type of string literals is now "checked null-terminated array of character".  This allow them to be used in checked scopes.
+* Better interoperation of array literals with checked code.   Array literals can be converted implicitly to checked pointer types, when they occur in a context where an expression with checked pointer type is expected.
+* Implemented bounds checking for null-terminated pointers.  The element just at the upper bounds can be read so that it can be checked for NUL.
 * Default bounds for null-terminated pointers of `count(0)`.  If no bounds are specified, use count(0) instead of `bounds(unknown)`.
-* Correctly determine type of integer literals for inferred bounds expressions for array types.  When computing the bounds for array of size S, we were always typing S as an `unsigned long long` integer.  This cause subtle problems when comparing expressions lexically because the C rule is to use the smallest sized integer type that will fit (from the list of `int`, `long int`, `long long`, and `unsigned long long int`).
-* Bounds declaration checking for constant-sized ranges.  The Checked C specification requires that we check that declared bounds for the left-hand side of an initializer or assignment be implied by the right-hand side.  The compiler now identifies bounds of the form `(e1 + c1, e1 + c2)`, where `c1` and `c2` are constants.  It reasons about these ranges to sometimes prove (or disprove) that the left-hand side bounds imply the right-hand sound bounds (the analysis returns true, false, or maybe).
-* Warn about out-of-bounds accesses.  The compiler uses the same analysis to determine when a memory access will definitely be out-of-bounds.  This is particularly helpful for accesses beyond the bounds of null-terminated bounds, which have default bounds of `count(0)`.
-* Warn about unprovable bounds declarations in checked scopes.  In checked scopes, the compiler now always warns about bounds declarations that are not provably true or false.   The warning was off-by-default before. It is still off-by-default for unchecked scopes.
-* There are now bounds-safe interfaces for almost the entire C standard library.  Most functions can be used in a checked scope, except for varargs functions and a few unsafe string functions. Update the Checked C header files for the C standard library to include bounds declarations for null-terminated strings.
+* Correctly determine type of integer literals for inferred bounds expressions for array types.  For bounds for array types, we were always typing the size as an `unsigned long long` integer.  This caused subtle problems when comparing expressions lexically because the C rule is to use the smallest sized integer type for an integer.
+* Bounds declaration checking for constant-sized ranges.  The specification requires checking that declared bounds for the left-hand side of an initializer or assignment be implied by the right-hand side.  The compiler now identifies bounds of the form `(e1 + c1, e1 + c2)`, where `c1` and `c2` are constants.  It reasons about these ranges to sometimes prove (or disprove) that the left-hand side bounds imply the right-hand sound bounds (the analysis returns true, false, or maybe).
+* Warn about out-of-bounds accesses.  The compiler uses the same analysis to determine when a memory access will definitely be out-of-bounds.  This is helpful for accesses beyond the bounds of null-terminated pointers with the default bounds of `count(0)`.
+* Warn about unprovable bounds declarations in checked scopes.  The compiler now always warns about bounds declarations that are not provably true or false in checked scopes.  It is still off-by-default for unchecked scopes.
+* Update the Checked C header files for the C standard library to include bounds declarations for null-terminated strings.  There are now bounds-safe interfaces for the entire C standard library. Most functions can be used in a checked scope, except for varargs functions and a few unsafe string functions. 
 * Improve Fortify source support for the Checked C headers.
 
 ### Project news
 * A revised paper on Checked C has been submitted to a conference: [http://www.cs.umd.edu/~mwh/papers/ruef17checkedc.html](http://www.cs.umd.edu/~mwh/papers/ruef17checkedc.html).  This paper is more focused on the language than the prior paper.
-* Added examples to the Checked C repo of some code from Kernighan and Ritchie using Checked C.
+* Added examples to the Checked C repo of some code from Kernighan and Ritchie's book converted to Checked C.
 
 ### Language design news
 * Replace bounds(none) with bounds(uknown).
