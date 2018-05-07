@@ -1,5 +1,3 @@
-# New types
-
 The Checked C extension adds new array and pointer types.   
 
 ## Checked single-dimensional arrays
