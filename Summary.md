@@ -48,8 +48,8 @@ are within the entire bounds of the array.  It does not check that
 accesses for an individual dimension are within the range for that
 dimension.   This allows runtime bounds checking to be efficient
 for multi-dimensional arrays, while preserving type safety.
-The cost of checking individual dimensions can cause performance problems
-in Java and C# programs.
+(in our experience, the cost of checking individual dimensions can cause
+performance problems in Java and C# programs.)
 ```
 m[-1][10];   // runtime check does not fail because this accesses m[0][0]
 ```
@@ -84,8 +84,8 @@ S _Nt_checked[5];        // compile-time error
 
 The bounds checking for null-terminated array accesses is slightly
 different than for regular arrays.  All elements of the array can be read.
-Any value can be written to any element except the last element of the
-array.  Only a null value can be written to the last element of the array:
+For all elements of the array except the last element, any value
+can be written.  For the element, only a null value can be written:
 ```
 char c;
 c = s[0];   // OK
@@ -112,8 +112,7 @@ struct binary_tree_node {
   _Ptr<struct binary_tree_node> left, right;
 };
 ```
-Pointer arithmetic is not allowed on these pointers because they
-never point to elements of arrays.
+Pointer arithmetic is not allowed on these pointers:
 ```
  x = x + 1;  // compile-time error: pointer arithmetic not allowed on _Ptr
 ```
@@ -121,7 +120,7 @@ Measurements show that 30-60% of pointers declared in C programs could
 be declared as `_Ptr` types.
 
 A runtime null check is done before accessing memory with a _Ptr type.  If
-the check fails, a runtime error is signaled. This typically causes the
+the check fails, a runtime error is signalled. This typically causes the
 program to exit immediately.
 ```
 _Ptr<int> p = 0;
@@ -133,17 +132,17 @@ int y = *p;  // program exits
 In C, most uses of array variables are converted implicitly to pointers
  (there are a few cases, such as the `&` and sizeof operators,
 where they aren't).  It makes sense to allow pointer arithmetic on such
-pointers.   Checked C provides a new pointer type `_Array_ptr` that declares
-a pointer to an array element.   Pointer arithmetic is allowed on such pointers.
+pointers.   Checked C provides a new pointer type `_Array_ptr` that declares a
+pointer to an array element.  Pointer arithmetic is allowed on these pointers.
 ```
 int a[5];
 _Array_ptr<int> p = a;
 _Array_ptr<int> t = p + 1;
 ```
-A programmer must declare the bounds of an `_Array_ptr` to be able
+A programmer must declare the bounds of an `_Array_ptr` variable to be able
 to access memory using the pointer or a pointer derived from the pointer.
 We'll explain bounds declarations in detail elsewhere.   For
-now, we'll just intrduce a simple bounds declaratio here so that
+now, we'll just introduce a simple bounds declaration here so that
 we can explain explain how `_Array_ptr`s work.  The count bounds
 expression declares the number of array elements that a pointer
 points to:
@@ -151,32 +150,35 @@ points to:
 int a[5] = { 0, 1, 2, 3, 4};
 _Array_ptr<int> p : count(5) = a;  // p points to 5 elements.
 ```
-The bounds are part of the declaration of the variable and are
-placed after the declarator using a `:`.
-The expression `count(5)` say that p points to 5 elements.  This means
-that it is valid to access memory at or above p and below p + 5 (the lower 
-bound is included and the upper bound is excluded).
+The bounds are part of the declaration of a variable and are placed after the
+declarator using a `:`.  A count of 5 means that it is valid to access memory
+at or above p and below p + 5 (the lower  bound is included and the upper bound
+is excluded).
 ```
 p     // valid to access
 p + 4 // valid to access
 p + 5 // not valid to access
 ```
-For expressions that use an _Array_ptr to access memory, the
-compiler infers bounds for the _Array_ptr-typed subexpression.
-These bounds are then used to check accesses to memory.  The
-simplest case is an _Array_ptr-typed subexpression that is a
+When the indirection operator (`*`) is used to access memory
+and the pointer value is an `_Array_ptr`, the memory access
+is bounds checked.  The compiler constructs expressions that
+represent at runtime the upper and lower bounds of memory 
+that can be accessed using the ponter.  Those bounds are
+use to check that the memory access is in range.
+
+If the operand of the `*` operator is a variable,
+the compiler uses the declared bounds for the
 variable:
 ```
 int y = *p;  // bounds of p are (p, p + 5), so this access is  OK.
 *p = y + 1;  // same here.
 ```
-The more interesting case is pointer arithmetic.  The bounds
-for a pointer arithmetic expression are the same as the bounds for
-its pointer-typed subexpression.
-```
-p + 1    // has the same bounds as p.  The bounds are (p, p + 5).
-```
-The inferred bounds are used to check bounds at memory accesses:
+If the operand is a pointer arithmetic expression, the compiler uses the
+bounds of the pointer-typed subexpression.  Pointer arithmetic does not
+change the range of memory that is valid to access.
+
+For example, given the operand `p + i`, it has the same bounds as
+`p`, these bounds will be used to bounds check the memory access:
 ```
 int sum = 0;
 for (int = 0; i < 5; i++) {
@@ -184,7 +186,7 @@ for (int = 0; i < 5; i++) {
   sum += v;
 }
 ```
-If we were to make an off-by-one error in the for-loop, the
+If there was on off-by-one error in the for-loop, the
 program would terminate when `i == 5`.
 ```
 for (int = 0; i < 6; i++) {
@@ -192,11 +194,11 @@ for (int = 0; i < 6; i++) {
   ...
 }
 ```
-### How checked array accesses work.
+### Checking array accesses.
 
 In C, arrays are converted implicitly to pointers at most uses.
 When a `_Checked` array is converted to a pointer, it is converted
-to an `_Array_ptr`.   The inferred bounds for the converted
+to an `_Array_ptr`.   The computed bounds for the converted
 value are the bounds of the `_Checked` array:
 ```
 int a _Checked[5];
@@ -213,9 +215,83 @@ this is the same as:
 int a _Checked[5];
 *(a + i) = ...
 ```
-Because `*` is a memory access using a checked pointer, the bounds will be checked
-there.  The inferred bounds of `a + i` will be  `(a, a + 5)`, leading to:
+Because `*` is a memory access using a checked pointer, it will be bounds
+checked.  The calculated bounds of `a + i` are (a, a + 5)`, leading to:
 ```
 int a _Checked[5];
 *(a + i) = ...  // check that a + i is within (a, a + 5).
 ```
+
+### Pointers to null-terminated arrays
+
+C represents strings using null-terminated arrays of characters.  A
+null-terminated array has a null element stored in its last elements.
+For strings, this is a null character.  For strings, this avoids
+the need for a length field.  C uses "pointer to character" types as
+string types, w with the convention that these pointers point to elements of
+null-terminated arrays.
+
+This is a problem because "pointer to character" types can also point 
+to elements of non-null-terminated arrays.   A confusion about which convention 
+applies to a specific pointer can result in a buffer overrun.  A null terminator can
+be missing, if a pointer to a non-null terminated array is passed to a function 
+expecting a null-terminated array.  A null-terminator can be overwrriten if the
+reverse happens.
+
+Strings are fundamental enough to C that the Checked C extension introduces
+a special pointer type for pointers to null-terminated arrays called `_Nt_array_ptr`.
+This way, instead of relying on programming conventions, the information is
+represented directly in the program and can be checked at compile time.
+A use of an `_Nt_checked` array converts implicitly to an `_Nt_array_ptr`:
+```
+char s _Nt_checked[] = "hello";
+s[0] = 'c';  // s converts to a _Nt_checked array.
+```
+
+If a programmer does not declare bounds for an `Nt_array_ptr` variable, it has
+a  bounds of `count(0)`.   The bounds checking rules for `_Nt_array_ptr` 
+differ from the rules for `_Array_ptr`.  Given a bounds of `(lower, upper)`,
+- The memory locations that are >= lower and  < upper can be read or written just like 
+  a regular _Array_ptr memory locations.
+- The memory location at upper can be read and the null value can be written to it.
+
+When a use of an`_Nt_checked` array is converted implicitly to an
+`_Nt_array_ptr`, the count is one less than the number of elements in the
+array.   The null element is excluded.
+
+Here are some examples:
+```
+char s _Nt_checked[1] = "";
+char t _Nt_checked[6] = "hello";
+_Nt_array_ptr<char> m : count(0) = s; 
+_Nt_array_ptr<char> n = t;   // defaults to count(0)
+_Nt_array_ptr<char> p : count(5) = t;
+if (*m) { }  // reading element at upper bound allowed
+*p = 'c';    // OK.
+*m = 'a';    // error - writing non-null value at upper bound.
+p[5] = 'a';  // error - writing non-null value at upper bound.
+```
+`_Nt_array_ptr` pointers have a special property that `_Array_ptr` pointers do not: their bounds 
+can be widened.  If control flow establishes that the value at the upper bound is non-null,
+the bounds can be widened by 1.
+```
+int getlen(_Nt_array_ptr<char> p : count(0)) {
+  int len = 0;
+   _Nt_array_ptr<char> t : count(len) = p;
+  while (t[len]) {
+    len++;  // widens bounds of t by 1.
+  }
+  return len;
+}
+```
+
+## Bounds declarations
+
+Programmers declare bounds for variables with `_Array_ptr`, `_Nt_array_ptr`, or incomplete checked array types
+as part of the variable declarations.   A bounds expression is placed after the declarator and before any 
+initializer, if one is allowed.   There are 3 kinds of bounds declarations:
+1. count(_e_): the number of array elements that a pointer points to.
+2. bytecount(_e_): the number of bytes that a pointer points to.
+3. bounds(_lower_, _upper_): the lower and upper bound for a ponter. 
+4. bounds(unknown): the pointer has uknown bounds and cannot be used to access memory.
+Count and bytecount are syntactic sugar for bounds.
