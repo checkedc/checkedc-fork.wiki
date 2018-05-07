@@ -3,7 +3,7 @@
 The Checked C extension adds new array and pointer types.   The new types include:
 * Single and multi-dimensional arrays with bounds checking.  These are specified by placing the keyword `_Checked` before the dimension of the array.  For example, `int x _Checked[10]` declares a 10-element integer array with bounds checking.
 * The `_Ptr` type for pointers to single objects.  Pointer arithmetic is not allowed on these types.  For example, `_Ptr<int> p` declares a pointer to a single object.
-* The `_Array_ptr` type for pointers to elements of arrays.  Pointer arithmetic is allowed on these types. When `_Array_ptr` pointers are used to access memory, they are bounds checked and checked for non-nullness. Programmers must declare the bounds of `_Array_ptr` variables to be able to use them to access memory.  The compiler constructs bounds for `_Array_ptr` typed expressions base on the bounds for variables.
+* The `_Array_ptr` type for pointers to elements of arrays.  Pointer arithmetic is allowed on these types. When `_Array_ptr` pointers are used to access memory, they are bounds checked and checked for non-nullness. Programmers must declare the bounds of `_Array_ptr` variables to be able to use them to access memory.  The compiler constructs bounds for `_Array_ptr` typed expressions based on the bounds for variables.
 * The `_Nt_array_ptr` type is for pointers to elements of null-terminated arrays.  These are similar to `_Array_ptr` types, with two differences.  The element just beyond the declared bounds can be read or have a zero written to it.  If the element is non-null, the bounds for the pointer can be widened by 1 element.
 
 The following sections describe these types in more detail.
