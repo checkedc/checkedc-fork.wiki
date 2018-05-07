@@ -1,10 +1,8 @@
-# Extension summary
-
-## New types
+# New types
 
 The Checked C extension adds new array and pointer types.   
 
-### Checked single-dimensional arrays
+## Checked single-dimensional arrays
 
 A programmer can declare a _checked_ array by prefixing the dimension of the
 array with the keyword `_Checked`.   Here is an example:
@@ -25,7 +23,7 @@ behavior when an out-of-bounds access occurs (typically they read or write
 the memory location that would correspond to the out-of-bounds
 array element, unless the memory is not mapped by the operating system).
 
-### Checked multi-dimensional arrays
+## Checked multi-dimensional arrays
 
 Multi-dimensional arrays in C are simply arrays of arrays.  The `_Checked`
 prefix can be placed before the first array dimension size.  It propagates
@@ -62,7 +60,7 @@ must match.
 typedef double vec[10];
 vec a _Checked[10];   // incorrect - mismatch in checked property.
 ```
-### Null-terminated checked single-dimensional arrays
+## Null-terminated checked single-dimensional arrays
 
 Strings in C are arrays of characters that are null-terminated.   A programmer
 can declare a checked null-terminated array type by prefixing the dimension
@@ -81,7 +79,7 @@ struct S {
     int y;
 };
 S _Nt_checked[5];        // compile-time error
-
+```
 The bounds checking for null-terminated array accesses is slightly
 different than for regular arrays.  All elements of the array can be read.
 For all elements of the array except the last element, any value
@@ -91,13 +89,13 @@ char c;
 c = s[0];   // OK
 c = s[5];   // OK.
 s[0] = 'c'; // OK
-s[5] = 'c'; // Prorgram exits. Cannot ovewrite last element with non-zero value.
+s[5] = 'c'; // Program exits. Cannot ovewrite last element with non-zero value.
 ```
 By themselves, null-terminated array types are not terribly useful.  The sizes
 of the arrays are known, after all.  Their usefulness will become apparent
 when we discuss pointers to null-terminated arrays.
 
-### Pointer types without pointer arithmetic
+## Pointer types without pointer arithmetic
 
 There are many uses of pointers in C programs where pointers are just that:
 pointers.  The pointer may point to a single object or be null. Checked
@@ -141,9 +139,8 @@ _Array_ptr<int> t = p + 1;
 ```
 A programmer must declare the bounds of an `_Array_ptr` variable to be able
 to access memory using the pointer or a pointer derived from the pointer.
-We'll explain bounds declarations in detail elsewhere.   For
-now, we'll just introduce a simple bounds declaration here so that
-we can explain explain how `_Array_ptr`s work.  The count bounds
+We'll explain bounds declarations in detail elsewhere.  We introduce a simple
+bounds declaration here so that we can explain how `_Array_ptr`s work.  The count bounds
 expression declares the number of array elements that a pointer
 points to:
 ```
