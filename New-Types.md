@@ -1,4 +1,12 @@
-The Checked C extension adds new array and pointer types.   
+## Overview
+
+The Checked C extension adds new array and pointer types.   The new types include:
+* Single and multi-dimensional arrays with bounds checking.  These are specified by placing the keyword `_Checked` before the dimension of the array.  For example, `int x _Checked[10]` declares a 10-element integer array with bounds checking.
+* The `_Ptr` type for pointers to single objects.  Pointer arithmetic is not allowed on these types.  For example, `_Ptr<int> p` declares a pointer to a single object.
+* The `_Array_ptr` type for pointers to elements of arrays.  Pointer arithmetic is allowed on these types. When `_Array_ptr` pointers are used to access memory, they are bounds checked and checked for non-nullness. Programmers must declare the bounds of `_Array_ptr` variables to be able to use them to access memory.  The compiler constructs bounds for `_Array_ptr` typed expressions base on the bounds for variables.
+* The `_Nt_array_ptr` type is for pointers to elements of null-terminated arrays.
+
+The following sections describe these types in more detail.
 
 ## Checked single-dimensional arrays
 
@@ -123,7 +131,7 @@ _Ptr<int> p = 0;
 *p = 0;      // program exits
 int y = *p;  // program exits
 ```
-### Pointer types with pointer arithmetic
+## Pointer types with pointer arithmetic
 
 In C, most uses of array variables are converted implicitly to pointers
  (there are a few cases, such as the `&` and sizeof operators,
@@ -189,7 +197,7 @@ for (int = 0; i < 6; i++) {
   ...
 }
 ```
-### Checking array accesses.
+## Checking array accesses.
 
 In C, arrays are converted implicitly to pointers at most uses.
 When a `_Checked` array is converted to a pointer, it is converted
@@ -217,7 +225,7 @@ int a _Checked[5];
 *(a + i) = ...  // check that a + i is within (a, a + 5).
 ```
 
-### Pointers to null-terminated arrays
+## Pointers to null-terminated arrays
 
 C represents strings using null-terminated arrays of characters.  A
 null-terminated array has a null element stored in its last elements.
