@@ -1,0 +1,46 @@
+The Checked C extension adds new checked pointer and array types to C.   These 
+types do not have undefined behavior, unlike existing C pointer and array types.
+Runtime errors such as dereferencing a null pointer or accessing out-of-bounds 
+memory result in signals that stop programs.  For some pointer
+and array types, programmers must describe the bounds for variables and
+members of those types to access memory.  The Checked C extension provides implicit
+and explicit conversion operations between the different pointer types.
+Implicit conversions must always be provably correct at compile time; they
+cannot introduce potential points of runtime errors.
+
+Checked C provides support for interoperation between code that uses
+existing unchecked types and code that uses new checked types.  Programmers
+can provide bounds-safe interfaces for existing functions and data structures.
+The interfaces describe the behavior and requirements of thoese functions
+and data structures when using them with checked types.  Programmers
+provide bounds declarations and can specify alternate checked types.
+A bounds declaration implies an alternate checked type, if one is
+not specified.  
+The existing types of the functions and data structures remain unchanged.
+When the functions and data structures are used
+with checked types, implicit conversions are inserted and additional static
+checking is done.
+
+To avoid the accidental use of unchecked types, Checked C introduces 
+checked scopes. In a checked scope, declarations can use only
+checked pointer and array types, or they must have bounds-safe interfaces
+that describe the checked types to use.   Programmers can use
+unchecked scopes within checked scopes if necessary.
+
+The following pages describe each of these aspects of
+the extension.  For a comprehensive description of the
+extension, see the PDF of the 
+[Checked C specification](https://github.com/Microsoft/checkedc/releases).
+
+- [New checked pointer and array types](https://github.com/Microsoft/checkedc/wiki/New-Types)
+- [Bounds declarations](https://github.com/Microsoft/checkedc/wiki/Bounds-declarations)
+- [Conversion operations](https://github.com/Microsoft/checkedc/wiki/Conversion-operations)
+- [Bounds-safe interfaces](https://github.com/Microsoft/checkedc/wiki/Bounds-safe-interfaces)
+- [Checked scopes](https://github.com/Microsoft/checkedc/wiki/Checked-scopes)
+
+For Checked C sample code, see the
+[samples directory](https://github.com/Microsoft/checkedc/tree/master/samples).
+We have also most of the
+[Olden](https://github.com/Microsoft/checkedc-llvm-test-suite/tree/master/MultiSource/Benchmarks/Olden)
+and [PtrDist](https://github.com/Microsoft/checkedc-llvm-test-suite/tree/master/MultiSource/Benchmarks/Ptrdist)
+benchmarks to Checked C. Click on the links to browse the code.
