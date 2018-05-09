@@ -1,29 +1,47 @@
-# Overview
+# Welcome
 
-Checked C is an extension to C that adds checking to eliminate common low-level programming errors. C does not provide a way to guarantee that pointer and array accesses stay in bounds at run time. Checked C provides a way to guarantee that they do.   Detecting or preventing out-of-bounds memory accesses allows more secure and reliable programs to be written and improves programmer productivity.
+Welcome ot the Checked C Wiki!  We are glad you are here.   The goal of the Checked C project is
+to improve systems programming by making fundamental improvements to C, the most
+widely-used systems programming language.  C was invented more than 40 years ago and
+at the time, it was a big step up over assembly code.   As a community, we've learned a lot since
+then, computers have gotten orders of magnitude faster, and the computing environment
+has changed from one where computers sat in computer rooms and were run by experts
+to one where almost everyone carries a computer in their pocket.  It's time for some improvements.
 
-# Status 
+# The Checked C extension
 
-Checked C is an open-source project that is under active development.  We are hard at work implementing the Checked C specification in a [fork](http://github.com/microsoft/checkedc-clang) of the clang/LLVM compiler.  
+Checked C adds checking to C to prevent or detect common low-level programming errors.  
+Checked C provides a way to guarantee that that pointer and array accesses stay in bounds at run time.
+It also checks for memory accesses via null pointers.  We plan to add more checking, including
+checking for pointer arithmetic involving null pointers, pointer arithmetic overflow,
+and checking casts.
+- For a quick description of the extension, see the
+[Extension Overview](https://github.com/Microsoft/checkedc/wiki/Extension-overview.
+- For a detailed description, see the PDF of the
+specification](https://github.com/Microsoft/checkedc/releases).
 
-Our initial implementation goal is to have enough of Checked C implemented that it can be used in practice on real-world code bases. We expect to reach that goal by the end of 2017.  We will have dynamic bounds checking. checked scopes, and bounds-safe interfaces fully implemented by then.  For high-level status of the compiler implementation, see the Checked C clang [status page](https://github.com/Microsoft/checkedc-clang/wiki/Implementation-roadmap-and-status).   The step after that will be to check that bounds declarations for pointers are correct (arrays have fixed size in C, so there is no additional static checking needed for them).
+# Status
 
-For detailed status, see [here](https://github.com/Microsoft/checkedc/wiki/Detailed-status).
+You can now [download](https://github.com/Microsoft/checkedc-clang/releases) a compiler for Checked C.
+If you are running Linux or UNIX, you can
+[build](https://github.com/Microsoft/checkedc-clang/blob/master/docs/checkedc/Setup-and-Build.md) your own copy of the compiler.
+The implementation is not complete, but it is far enough along that you can try out Checked C
+[now](https://github.com/Microsoft/checkedc-clang/releases).
 
-# Participants
+A description of the extension features that we are implementing is
+[here](https://github.com/Microsoft/checkedc-clang/wiki/Implementation-roadmap-and-status#language-subset).
+The implementation status is 
+[here](https://github.com/Microsoft/checkedc-clang/wiki/Implementation-roadmap-and-status#status)
 
-Checked C is an open-source project - anyone with the time and interest can participate.  Researchers from Microsoft, the University of Maryland, the University of Washington, and Samsung have worked on the language design and implementation have been working on the language design and implementation.
+# Participating
 
-# Quick overview
+Checked C is an open-source project - anyone with  time or interest can participate.   
+We're happy to have the help!  Just trying out Checked C, reporting bugs, and 
+giving us feedback is helpful.
 
-Here is a brief summary of some key features of Checked C.  For more details, see the [language specification](https://github.com/Microsoft/checkedc/releases).
+People from Microsoft, the University of Maryland, the University of Washington, and Samsung have
+been participating in the project.   Some folks are [experimenting](https://github.com/beduino-project/RIOT-POLICE)
+with using Checked C in the (RIOT operating system)[http://www.riot-os.org/].
 
-## New types
 
-## Checked scopes
 
-## Bounds-safe interfaces
-
-# Sample code
-
-If you want to see what Checked C programs look like in practice, we have converted most of the [Olden](https://github.com/Microsoft/checkedc-llvm-test-suite/tree/master/MultiSource/Benchmarks/Olden) and [PtrDist](https://github.com/Microsoft/checkedc-llvm-test-suite/tree/master/MultiSource/Benchmarks/Ptrdist) benchmarks to Checked C. Click on the links to browse the code.
