@@ -5,7 +5,11 @@ types do not have undefined behavior, unlike existing C pointer and array types.
 Runtime errors such as dereferencing a null pointer or accessing out-of-bounds 
 memory result in signals that stop programs.  For some pointer
 and array types, programmers must describe the bounds for variables and
-members of those types to access memory.  The Checked C extension provides implicit
+members of those types to access memory.  
+
+# Conversions
+
+The Checked C extension provides implicit
 and explicit conversion operations between the different pointer types.
 Implicit conversions must always be provably correct at compile time; they
 cannot introduce potential points of runtime errors.
