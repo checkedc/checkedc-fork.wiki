@@ -1,3 +1,5 @@
+# New types
+
 The Checked C extension adds new checked pointer and array types to C.   These 
 types do not have undefined behavior, unlike existing C pointer and array types.
 Runtime errors such as dereferencing a null pointer or accessing out-of-bounds 
@@ -8,6 +10,8 @@ and explicit conversion operations between the different pointer types.
 Implicit conversions must always be provably correct at compile time; they
 cannot introduce potential points of runtime errors.
 
+# Interoperation support
+
 Checked C provides support for interoperation between code that uses
 existing unchecked types and code that uses new checked types.  Programmers
 can provide bounds-safe interfaces for existing functions and data structures.
@@ -15,11 +19,13 @@ The interfaces describe the behavior and requirements of thoese functions
 and data structures when using them with checked types.  Programmers
 provide bounds declarations and can specify alternate checked types.
 A bounds declaration implies an alternate checked type, if one is
-not specified.  
+not specified.
 The existing types of the functions and data structures remain unchanged.
 When the functions and data structures are used
 with checked types, implicit conversions are inserted and additional static
 checking is done.
+
+# Checked scopes
 
 To avoid the accidental use of unchecked types, Checked C introduces 
 checked scopes. In a checked scope, declarations can use only
@@ -27,9 +33,10 @@ checked pointer and array types, or they must have bounds-safe interfaces
 that describe the checked types to use.   Programmers can use
 unchecked scopes within checked scopes if necessary.
 
-The following pages describe each of these aspects of
-the extension.  For a comprehensive description of the
-extension, see the PDF of the 
+# More information 
+
+These pages describe more about the extension.  For a comprehensive description,
+see the PDF of the 
 [Checked C specification](https://github.com/Microsoft/checkedc/releases).
 
 - [New checked pointer and array types](https://github.com/Microsoft/checkedc/wiki/New-pointer-and-array-types)
