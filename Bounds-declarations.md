@@ -23,9 +23,9 @@ They cannot be or contain assignment expressions, pre/post increment/decrement
 expressions, or function calls.
 
 When a bounds expression is declared for a parameter, it can refer to
-any other parameter in the parameter list.  Type checking and other
-well-formedness conditions are checked after the entire parameter
-list has been parsed.
+any other parameter in the parameter list.  The entire parameter
+list is parsed and then type checking of bounds expressions and checking of
+other well-formedness conditions is done.
 
 Programmers can also declare bounds for the return value of a function.
 The return bounds are declared by following the function declarator
@@ -61,6 +61,79 @@ struct VarArr {
     int len;
     int arr _Checked[] : count(len);
 };
+z
+## Keeping bounds declarations valid
+
+A bounds declaration for a variable or an object member is valid:
+* If the declared bounds are within the bounds of an object at runtime.
+* Or the variable or object member is null.  Null pointers cannot
+  be used to access memory, so the bounds possibly being out-of-range
+  of an object does not matter.
+
+A bounds declaration must be valid for the lifetime of its
+variable or object member.  All variables with bounds declarations
+must be initialized at declaration time.  This also
+includes struct variables that have members with bounds.
+Struct variables can be initialized by declaring a value
+for the first member of the struct.  The remaining values
+will be initialized to default values, which for pointers is
+null:
+```
+VarArr va = { 0 };
+```
+Heap-allocated data must be allocated
+with calloc or the programmer must ensure that it is initialized
+before it is used (we will eventually add checking that enforces this,
+but it isn't done yet).
+
+Declared bounds must be valid after the end of every
+statement, unless the statement is in `bundled` scope.
+Declared bounds must be valid at the end of `bundled` scopes.
+If there is an assignment to a variable with a bounds
+declaration, or an assignment to a variable used by
+an in-scope bounds declaration, the programmer must
+ensure the declare bounds are valid at the end of
+the statement or `boundled` scope.
+
+The compiler checks statically that declared bounds are
+valid.  The static checking algorithm is described
+in [Bounds declaration checking](Bounds-declarations#Bounds-declaration-checking).
+It is not finished
+yet, so currently the compiler issues a warning if it
+cannot prove that bounds are valid.  Eventually the
+compiler will issue an error.   A programmer can
+use a dynamic runtime check to eliminate the warning
+(or error).
+
+A program can create a pointer to a variable or member by taking its address.
+For all practical purposes, we do not allow pointers to variables or members that
+have bounds or are used in bounds to be created.  This prevents bounds declaration
+checking from being bypassed via pointers.
+The result of an address-of operation for a variable or member 
+that has bounds or is used in bounds and that does not have array type
+(or is a pointer derived from such an operation), cannot be
+used as:
+-  the right-hand side of an assignment or as an argument to a call.
+The pointer value could escape to an unknown use.
+- In an lvalue expression that is assigned to.  This would
+modify the variable or member.
+```
+_Array_ptr<int> p : count(len) = ...
+_Array_ptr<int> r : count(len) = *&p;     // legal
+_Ptr<Array_ptr<int>> pp = cond ? &p : &r; // not allowed.
+_Ptr<int> plen = &len;                    // not allowed
+*&p = r;                                  // not allowed
+```
+If a programmer uses unchecked pointers to modify 
+a variable or member with bounds, it is the programmer's
+responsibility to maintain the validity of the
+bounds declaration.  For example, a programmer
+could take the address of a member of a structure
+without bounds or not used in bounds, and use it to reach an
+and modify adjacent member in the structure.  This cannot be
+done using checked pointers because the write to the
+adjacent member will not be allowed (it will fail the
+bounds check), but it could be done using unchecked pointers.
 
 ## Narrowing and widening of bounds
 
@@ -95,11 +168,6 @@ if (*p) {
 ```
 
 ## Bounds declaration checking
-
-Bounds declarations are checked for validity at compile time.  A bounds
-declaration for a variable is valid:
-* If the declared bounds are within the bounds of an object at runtime.
-* Or the pointer is null.
 
 Bounds declarations are checked at variable declarations, after
 assignments, and at function calls.  The validity of the
@@ -215,7 +283,7 @@ facts imply the required bounds.
 
 Step 3 involves two steps:
 1. Some assignments have right-hand sides that are
-invertible expressions.  The prior value of the expression can be
+_invertible expressions_.  The prior value of the expression can be
 calculated from the new value.  For example, given `x = x + 1`,
 the prior value of `x` is `x - 1`. For those assignments,
 the original variable is replaced with the inverted expression.
