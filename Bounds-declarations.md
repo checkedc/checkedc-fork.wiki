@@ -3,22 +3,21 @@
 Programmers declare bounds for variables and members with `_Array_ptr`, 
 `_Nt_array_ptr`, or  checked array types as part of variable
 and member declarations.   The bounds for a variable or member are declared by following
-the declarator for the variable or member with a ':' and a bounds expression.   
-The bounds declaration precedes any initializer.
+the declarator for the variable or member with a `:` and a bounds expression.  The bounds
+declaration precedes any initializer.
 
 There are 4 kinds of bounds expressions:
 1. count(_e_): the number of array elements that a pointer points to.
 2. byte\_count(_e_): the number of bytes that a pointer points to.
 3. bounds(_lower_, _upper_): the lower and upper bound for a pointer. 
-For an \_Array_ptr variable, memory at or above _lower and
+For an \_Array_ptr variable, memory at or above _lower_ and
 below _upper_ can be accessed.  For an \_Nt_array_ptr variable,
-the element beginning at upper can be read or a null value can
-be stored there.
+the element beginning at _upper_ can be read or a null value can
+be assign there.
 4. bounds(unknown): the pointer has unknown bounds and cannot be used to access memory.
-Count and bytecount are syntactic sugar for bounds.
 
-Bounds expressions are evaluated as part of bounds checking memory
-accesses, so they are not allowed to modify memory.   
+Count and byte\_count are syntactic sugar for bounds.  Bounds expressions are evaluated
+as part of bounds checking memory accesses, so they are not allowed to modify memory.
 They cannot be or contain assignment expressions, pre/post increment/decrement
 expressions, or function calls.
 
@@ -31,7 +30,7 @@ Programmers can also declare bounds for the return value of a function.
 The return bounds are declared by following the function declarator
 with a ':' and a bounds expression.  The return bounds can refer
 to any parameter.  They can also refer to the special symbol
-`_Return_value`, which is the return valoe of the function.
+`_Return_value`, which is the return value of the function.
 
 ## Examples
 ```
@@ -44,8 +43,8 @@ int f(_Array_ptr<int> p : byte_count(5 * sizeof(int));
 // Function taking pointer to len integers.
 int g(_Array_ptr<int> p : count(len), int len);
 
-// Equivalent declaration using an array tpe.
-// Parameters with array types are treateed as
+// Equivalent declaration using an array type.
+// Parameters with array types are treated as
 // having pointer types.
 int g(int p _Checked[] : count(len), int len);
 
@@ -61,7 +60,8 @@ struct VarArr {
     int len;
     int arr _Checked[] : count(len);
 };
-z
+```
+
 ## Keeping bounds declarations valid
 
 A bounds declaration for a variable or an object member is valid:
@@ -92,7 +92,7 @@ Declared bounds must be valid at the end of `bundled` scopes.
 If there is an assignment to a variable with a bounds
 declaration, or an assignment to a variable used by
 an in-scope bounds declaration, the programmer must
-ensure the declare bounds are valid at the end of
+ensure the declared bounds are valid at the end of
 the statement or `boundled` scope.
 
 The compiler checks statically that declared bounds are
@@ -129,8 +129,8 @@ a variable or member with bounds, it is the programmer's
 responsibility to maintain the validity of the
 bounds declaration.  For example, a programmer
 could take the address of a member of a structure
-without bounds or not used in bounds, and use it to reach an
-and modify adjacent member in the structure.  This cannot be
+without bounds or not used in bounds, and use it to reach 
+and modify an adjacent member in the structure.  This cannot be
 done using checked pointers because the write to the
 adjacent member will not be allowed (it will fail the
 bounds check), but it could be done using unchecked pointers.
@@ -169,22 +169,23 @@ if (*p) {
 
 ## Bounds declaration checking
 
-Bounds declarations are checked at variable declarations, after
-assignments, and at function calls.  The validity of the
+Bounds declarations are checked at compile-time at
+variable declarations, after assignments, and at 
+function calls.  The validity of the
 bounds declaration must follow from the constructed
 bounds for expressions and additional program 
 facts gathered by dataflow analysis.  The facts may
 include equality facts as well as relational facts.
 
-If the compiler cannot prove the validity of the
+If the compiler cannot prove (or disprove) the validity of the
 bounds, a programmer can insert a dynamic runtime check
 to avoid a compiler warning.   The static checking
 algorithm that Checked C uses is incomplete, and there
 will be facts about bounds that are true but cannot 
-be proved at compile-time.
+be proved at compile time.
 
 For a variable declaration, the compiler constructs
-the bounds for the initializer expression  It then
+the bounds for the initializer expression.  It then
 checks that those bounds imply declared bounds:
 ```
 _Array_ptr<int> x : count(10) = ...
@@ -225,7 +226,7 @@ temporaries.
 The bounds declaration checking algorithm reasons about:
 1. Expressions that are equivalent (always compute the same value.)
 2. Constant-sized ranges.  These are bounds that can be expressed
-   in the form (e1 + c, e1 + d), where c and d compile-time constants.
+   in the form (e1 + c, e1 + d), where c and d are compile-time constants.
 
 For determining expression equivalence, the compiler starts with a list
 of sets of expressions that are known to evaluate to equal
@@ -236,20 +237,20 @@ Two expressions are equivalent if:
 2. They are both in the same set of expressions known to be equal.
 3. They constant-fold to the same value.
 4. The expressions both use the same operator, each of their
-operands is equivalent, and the corresponding operators have
+operands is equivalent, and the corresponding operands have
 matching types.
 5. One expression is parenthesized and its subexpression is equivalent
 to the other expression.
 6. One expression is a value-preserving operation and its subexpression is
 equivalent to the other expression.  Value-preserving operations include:
- - Parenthesis.
- - C-style casts that preserve bitwise identity (such as casts between
+ - Parentheses.
+ - C-style casts that preserve bitwise values (such as casts between
    pointer types).   
  - `*` and `&` applied to function and pointer types.
 
  To see if one constant-sized range (e1 + c1, e1 + d1) 
  implies the validity (or falseness)
- of another constant-sized range (e2 + c2 + d2), the compiler checks if the base expressions
+ of another constant-sized range (e2 + c2 , e2 + d2), the compiler checks if the base expressions
  are equivalent.  If they are not equivalent, no conclusion can be
  drawn about truth or falseness.  If they are equivalent, the
  compiler checks that c1 <= c2 and d1 >= d2.
@@ -284,8 +285,8 @@ facts imply the required bounds.
 Step 3 involves two steps:
 1. Some assignments have right-hand sides that are
 _invertible expressions_.  The prior value of the expression can be
-calculated from the new value.  For example, given `x = x + 1`,
-the prior value of `x` is `x - 1`. For those assignments,
+calculated from the new value.  For example, given `x = x + 1`, where
+x is an unsigned integer, the prior value of `x` is `x - 1`. For those assignments,
 the original variable is replaced with the inverted expression.
 2. For all other assignments, any bounds using a variable
 updated by those assignment are changed to `bounds(unknown)`
