@@ -32,7 +32,7 @@ the extension.  For a comprehensive description of the
 extension, see the PDF of the 
 [Checked C specification](https://github.com/Microsoft/checkedc/releases).
 
-- [New checked pointer and array types](https://github.com/Microsoft/checkedc/wiki/New-Types)
+- [New checked pointer and array types](https://github.com/Microsoft/checkedc/wiki/New-pointer-and-array-types)
 - [Bounds declarations](https://github.com/Microsoft/checkedc/wiki/Bounds-declarations)
 - [Conversion operations](https://github.com/Microsoft/checkedc/wiki/Conversion-operations)
 - [Bounds-safe interfaces](https://github.com/Microsoft/checkedc/wiki/Bounds-safe-interfaces)
