@@ -37,7 +37,7 @@ The implementation status is
 
 # Participating
 
-Checked C is an open-source project.  Ayone with time or interest can participate.
+Checked C is an open-source project.  Anyone with time or interest can participate.
 We're happy to have the help!  Just trying out Checked C, reporting bugs, and 
 giving us feedback is helpful.  There are other ways to [contribute](https://github.com/Microsoft/checkedc/blob/master/CONTRIBUTING.md) too.
 
