@@ -6,7 +6,7 @@ The goal of the Checked C project is
 to improve system programming by making fundamental improvements to C, the most
 widely-used system programming language.  C was invented more than 40 years ago and
 at the time, it was a big step up over assembly code.   As a community, we've learned a lot since
-then, computers have gotten orders of magnitude faster, and the computing environment
+then.  Computers have gotten orders of magnitude faster.  The computing environment
 has changed from one where computers sat in computer rooms and were run by experts
 to one where almost everyone carries a computer in their pocket.  It's time for some improvements.
 
