@@ -63,9 +63,10 @@ Otherwise they are not allowed.
 
 # Explicit type conversions
 
-There are 3 conversion operators between pointer types.  In the following descriptions,
-the type `D` is the result type. It must be a pointer type.  The expression _e_
-must have pointer or integer type.  The value of each conversion operation
+There are 3 conversion operators between pointer types in the Checked C extension.
+
+In the descriptions below, the type `D` is the result type and must be a pointer type.
+The expression _e_ must have pointer or integer type.  The value of each conversion operation
 is the value of _e_ reinterpreted bitwise as a value of type `D`.
 - C-style casts, given by `(D)` _e_.  If `D` is `_Ptr<T>` or `T *`, _e_ must have space for
 a value of type `T`.   This must be provable at compile-time.  Runtime failures
