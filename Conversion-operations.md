@@ -12,7 +12,7 @@ different kinds of pointer types as these same program
 locations.  The conversions must meet target bounds requirements 
 at compile time and cannot be points of runtime failure.
 
-## Conversion from unchecked pointer types
+## Conversions from unchecked pointer types
 
 A `T *` can be converted to a `_Ptr<T>` or `_Array_ptr<T>`.
 There are only a few kinds of `T *` expressions that have
