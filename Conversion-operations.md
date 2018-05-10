@@ -77,7 +77,7 @@ If the bounds are not satisfied, a runtime fault is signalled.
 If `D` is a `_Ptr<T>` or `T *` type, _bounds-expr_ is omitted and
 the bounds are for a single element of type `T`.   Note that for count
 bounds expressions, _bounds-expr_ are the bounds for the value at the new type `T`, not the original type of _e_.
-- Trusted bounds cast, given by `_Assume_bounds_cast(`_e_`,`_bounds-expr_`)`.
+- Trusted bounds casts, given by `_Assume_bounds_cast(`_e_`,`_bounds-expr_`)`.
 The bounds of the resulting expression are assumed to be _bounds-expr_.  If T is
 a `_Ptr<S>` or `S *` type, _bounds-expr_ is omitted.
 
