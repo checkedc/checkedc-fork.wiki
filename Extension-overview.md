@@ -1,6 +1,8 @@
 # New types
 
-The Checked C extension adds new checked pointer and array types to C.   These 
+The Checked C extension adds new checked [pointer](https://github.com/Microsoft/checkedc/wiki/New-pointer-and-array-types#pointer-types-without-pointer-arithmetic)  and
+[array](https://github.com/Microsoft/checkedc/wiki/New-pointer-and-array-types#checked-single-dimensional-arrays)
+types to C.   These 
 types do not have undefined behavior, unlike existing C pointer and array types.
 Runtime errors such as dereferencing a null pointer or accessing out-of-bounds 
 memory result in signals that stop programs.  For some pointer
@@ -9,10 +11,13 @@ members of those types to access memory.
 
 # Conversions
 
-The Checked C extension provides implicit
-and explicit conversion operations between the different pointer types.
+The Checked C extension provides 
+[implicit](https://github.com/Microsoft/checkedc/wiki/Conversion-operations#implicit-type-conversions)
+and 
+[explicit](https://github.com/Microsoft/checkedc/wiki/Conversion-operations#explicit-type-conversions)
+conversion operations between the different pointer types.
 Implicit conversions must always be provably correct at compile time; they
-cannot introduce potential points of runtime errors.
+cannot be potential points of runtime errors.
 
 # Interoperation support
 
