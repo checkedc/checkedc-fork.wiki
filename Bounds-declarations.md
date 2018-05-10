@@ -21,7 +21,7 @@ as part of bounds checking memory accesses, so they are not allowed to modify me
 They cannot be or contain assignment expressions, pre/post increment/decrement
 expressions, or function calls.
 
-Bounds do not need to be declared for complete checked array types (where the dimension
+Bounds do not need to be declared for variables and members with complete checked array types (where the dimension
 size is given).  The compiler infers the bounds from the declared size.
 
 When a bounds expression is declared for a parameter, it can refer to
