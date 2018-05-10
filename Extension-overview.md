@@ -6,8 +6,7 @@ types to C.   These
 types do not have undefined behavior, unlike existing C pointer and array types.
 Runtime errors such as dereferencing a null pointer or accessing out-of-bounds 
 memory result in signals that stop programs.  For some pointer
-and array types, programmers must describe the bounds for variables and
-members of those types to access memory.  
+and array types, programmers must [declare](https://github.com/Microsoft/checkedc/wiki/Bounds-declarations) bounds for variables and members with those types to be able to access memory.  
 
 # Conversions
 
