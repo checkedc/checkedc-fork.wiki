@@ -1,7 +1,7 @@
 ## Overview
 
 Programmers declare bounds for variables and members with `_Array_ptr`, 
-`_Nt_array_ptr`, or  checked array types as part of variable
+`_Nt_array_ptr`, or  incomplete checked array types as part of variable
 and member declarations.   The bounds for a variable or member are declared by following
 the declarator for the variable or member with a `:` and a bounds expression.  The bounds
 declaration precedes any initializer.
@@ -20,6 +20,9 @@ Count and byte\_count are syntactic sugar for bounds.  Bounds expressions are ev
 as part of bounds checking memory accesses, so they are not allowed to modify memory.
 They cannot be or contain assignment expressions, pre/post increment/decrement
 expressions, or function calls.
+
+Bounds do not need to be declared for complete checked array types (where the dimension
+size is given).  The compiler infers the bounds from the declared size.
 
 When a bounds expression is declared for a parameter, it can refer to
 any other parameter in the parameter list.  The entire parameter
