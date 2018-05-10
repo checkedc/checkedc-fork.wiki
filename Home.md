@@ -1,6 +1,6 @@
 # Welcome
 
-Welcome ot the Checked C Wiki!  We are glad you are here.
+Welcome to the Checked C Wiki!  We are glad you are here.
 
 The goal of the Checked C project is
 to improve systems programming by making fundamental improvements to C, the most
