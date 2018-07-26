@@ -1,5 +1,5 @@
 ### Tips for Converting Legacy Code
-
+This document assumes the use of the [checkedc-clang compiler](https://github.com/Microsoft/checkedc-clang). For information on downloading or building the compiler see its repo.
 
 ## Convert Included Headers First
 Before doing any other conversion, change the included standard library headers to be the checked versions of these headers, e.g. `stdlib_checked.h`. There is a script called `update-includes.py` in the `checked-c-convert` utilities folder that will convert all the standard headers included in a list of input files.
