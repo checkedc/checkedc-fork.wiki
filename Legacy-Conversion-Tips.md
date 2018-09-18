@@ -1,4 +1,4 @@
-### Tips for Converting Legacy Code
+# Tips for Converting Legacy Code
 This document assumes the use of the [checkedc-clang compiler](https://github.com/Microsoft/checkedc-clang). For information on downloading or building the compiler see its repo.
 
 ## Convert Included Headers First
@@ -14,22 +14,26 @@ For programs that define their own data structs with pointer fields, making deci
 ## Use bounds-safe interfaces rather than explicit conversions when working with externally linked functions
 For functions that are static, if all callers in that translation unit work in a checked scope, then it might be possible to explicitly convert these functions to using checkedc types only. Otherwise, bounds safe-interface annotations on the function's parameters and return value allow interoperability with both externall callers and the bounds-checking analysis.
 
-## Use the pre-processor to enforce checked compilation
-CheckedC supports a `#pragma` for setting an entire scope to be checked. This will surface a number of errors and warnings that may not have been previously visible.
+## Use a pragma to enforce checked compilation for entire file.
+CheckedC supports a `#pragma` for setting an entire scope to be checked. This will surface a number of errors and warnings that may not have been previously visible.   You can use
+```
+#pragma CHECKED_SCOPE ON
+```
+at the top of your file, after including headers.
 
 ## Places where unchecked blocks might be necessary
 Although we seek to convert as much code as possible, some code will require features that cannot be bounds-checked. Surrounding these snippets in `unchecked { ... }` hints to the compiler that errors in these blocks can be ignored and hints to future maintainers of this code that these spots are ones to examine carefully whenever anything goes wrong. `unchecked` blocks work like any other compiler block in terms of scoping local variables. Successfully quieting the compiler warnings in an `unchecked {...}` block might require the introduction of temporary unchecked local variables to which checked variables are casted before their use.
 
-# Very fragile logic
+## Very fragile logic
 In some cases, the compiler will warn that it cannot prove the bounds for arguments to some function calls and there is no immediately visible way to ascertain that the bounds are correct. For example, when a function takes buffers but no length arguments and then uses those buffers in other functions that require length arguments e.g. `strncmp` an analysis of the bounds correctness would have to examine the callers of the function and whether their logic always produces the correct conditions or not. In some cases it may be possible to use the `dynamic_check` operator to assert some fact that should always hold about the buffer (or other warning source). However, in other cases, such as when needing to prove bounds facts about uninitialized memory, it will be necessary to enclose the offending calls in an unchecked block. Functions that produce reactions of `well this does just work without buffer overflows, but if anything elsewhere changes, there might be problems` will certainly be places for maintiainers to check in the future and the use of the unchecked block puts the logic at high priority for such attention.
 
-# Functions that take varargs
+## Functions that take varargs
 Functions like `printf` or `sprintf` take varargs: specifically a format string and then whatever additional arguments are necessary to fill in that string. Checkedc-clang does not support varargs because of reasoning issues, so all uses of `sprintf` and related functions will have to occur inside unchecked blocks.
 
-# Macros
+## Macros
 Macros often hide pointer dereferencing in away that does not support the introduction of a bounds-safe interface. Consider putting the unchecked block in the macro itself, rather than in callers. Additionally, the compiler will emit notes about where the ultimate source of the problem is; if it is a function in a C standard header, please file a bug to see if we can convert it to having a bounds-safe interface via a `*_checked.h` file in checkedc. 
 
-# Double Pointer Subtlties
+## Double Pointer Subtleties
 In many cases, double pointers will be easily converted to appropriate checked pointers. E.g. a list of pointers to objects of type Foo might be `array_ptr<ptr<Foo>>` and the list can be given bounds just like a single pointer; a list of names might be `array_ptr<nt_array_ptr<char>>` and the length of the list is known but the individual names can be arbitrary lengths.
 
 However, there may also be cases where e.g. `char **` is actually a pointer to a list, where the the list is a checked type with known bounds. CheckedC does not currently support bounds on the inner type of a double pointer. Code requiring this may need to be left in an `unchecked` block. This limitation also means that taking the address of a bounded checked object is not currently supported e.g. `nt_array_ptr<char> str ....; op(&str);`.
