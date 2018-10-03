@@ -209,7 +209,7 @@ and the corresponding argument has a checked type,  the argument
 is converted implicitly to the unchecked type of the parameter.
 - At return statements, if the return value for the enclosing function
 has a bounds-safe interface, and the expression in the return statement
-has a checked type, the expression is converted to an unchecked type.
+has a checked type, the expression is converted to an unchecked return type.
 
 In all these cases, if bounds are declared by the bounds-safe interface,
 the converted expression must meet them.  This enforces that checked
@@ -220,9 +220,10 @@ values that are do not point to enough data.  The following code is correct:
 ```
 int a _Checked[3] = {0, 1, 2}
 int b _Checked[3] = {3, 4, 5};
-memcpy(a, b, sizeof(int) * 3); // correct
+memcpy(a, b, sizeof(int) * 3); // correct.
 ```
 while the following code is rejected:
+```
 int c _Checked[2] = { 6, 7 };
 memcpy(a, c, sizeof(int*) * 3); // error.
 ```
