@@ -5,42 +5,41 @@ and arrays in an incremental fashion.  A programmer can change just a few
 lines at a time and still have a working program.  This matches the way that
 software is developed and maintained.  However, incremental conversion is
 problematic for libraries.   Changing argument types and return types
-to checked types could break existing unconverted code that uses the libraries.
+to be checked types could break existing unconverted code that uses a library.
 In addition, some libraries may be external and impossible to modify.
 
 We solve this problem by introducing _bounds-safe interfaces_.  A bounds-safe
 interface describes the expected behavior and requirements with respect
-to checked types and bounds of existing code.  A programmer speciies
+to checked types and bounds of existing code.  A programmer provides
 an alternate view of existing functions, members, and global variables
 that gives checked types and bounds to use in place of existing unchecked
 types.  Code with a bounds-safe interface is simultaneously _checked_
-and _unchecked.
+and _unchecked_.
 
-When a function, member, or global variable with a bounds-safe interface
+When an entity with a bounds-safe interface
 is used in a checked scope, the type and bounds given by the bounds-safe
 interface are used.  In an unchecked scope, its type and bounds depend on 
 what is expected in the context where it is used.   Informally, if an unchecked 
-type is expected, the type remains as the original type.  If a checked type is
+type is expected, the type is the original (unchecked) type.  If a checked type is
 expected, the type in the bounds-safe interface is used.  We describe the precise
-rules for what type is used below.
+rules for what type in this [section](https://github.com/Microsoft/checkedc/wiki/bounds-safe-interfaces#Rules-for-bounds-safe-interface-typing-in-unchecked-scopes).
 
 # Writing bounds-safe interfaces
 
 ## Interface types
 
-To add a bounds-safe interface to an existing declaration, a programmer 
-redeclares an entity with additional information.   The most
+To add a bounds-safe interface to an existing entity, a programmer 
+declares (or redeclares) the entity with additional information.   The most
 common annotation is the `itype`annotation, which gives an alternate
-checked type for a declaration.   For example, `strcmp` is redeclared as:
+checked type for a declaration. For example, `strcmp` is redeclared as:
 ```
 int strcmp(const char *src1 : itype(_Nt_array_ptr<const char>),
            const char *src2 : itype(_Nt_array_ptr<const char>));
 ```
 This allows `strcmp` to be called with checked pointers to null-terminated
-arrays of characters.  
-However `strcmp` cannot be called with checked pointers to arrays of characters. 
-These might not be null-terminated and passing such an argument could cause a 
-buffer overrrun:
+arrays of characters. However, `strcmp` cannot be called with checked pointers 
+to arrays of characters. These might not be null-terminated and passing such 
+an argument could cause a buffer overrrun:
 ```
 void f(_Nt_array_ptr<const char> arg1, _Nt_array_ptr<const char> arg2) {
   if (strcmp(arg1, arg2)) // OK,
@@ -56,9 +55,13 @@ Here are examples of other standard C library functions
 annotated with `itype` declarations:
 ```
 size_t strlen(const char *s : itype(_Nt_array_ptr<const char>));
+
 int atoi(const char *s : itype(_Nt_array_ptr<const char>));
+
 double modf(double value, double *iptr : itype(_Ptr<double>));
+
 int fclose(FILE *stream : itype(_Ptr<FILE>));
+
 FILE *tmpfile(void) : itype(_Ptr<FILE>);
 ```
 The itype annotation can also be used with structure members.   Suppose a 
@@ -76,17 +79,15 @@ struct S {
   char *name : itype(_Nt_array_ptr<char>);
 };
 ```
-On Linux, the `'stdin` can be given the follwing bounds-safe interface:
+On Linux, `stdin` can be given this bounds-safe interface:
 ```
 FILE *stdin : itype(_Ptr<FILE>);
 ```
 ## Bounds declarations
 
 If an entity with an unchecked pointer type is actually a pointer to an array,
-it can be given a bounds declaration.  If no interface type is specified for
-the entity, this implies that the interface type is an `_Array_ptr` to the
-referent type for the original unchecked pointer type.. For example, `strncmp`
-has the type:
+it can be given a bounds declaration.  Consider `strncpy`, for example.  Its original
+type is:
 ```
 char *strncpy(char * restrict dest, const char * restrict src, size_t n);
 ```
@@ -96,6 +97,21 @@ char *strncpy(char * restrict dest : count(n),
               const char * restrict src : count(n),
               size_t n) : bounds(dest, (_Array_ptr<char>)dest + n);
  ```
+When `strncpy` is called with checked pointers, the source and destination pointers must have at least `n` characters
+available.  
+
+The bounds declaration `bounds(dest, (_Array_ptr<char>)dest + n)` declares the return bounds for `strncpy`.
+The return bounds follows the parameter list so that it can refer to parameters.  `strncpy` returns the
+destination pointer, so the bounds for its return value are the bounds for the destination pointer.
+
+For brevity, bounds declarations by themselves imply interface types.  If the original type was an unchecked 
+pointer to  `T`, the interface type is `_Array_ptr<T>`.  If it is an unchecked array `T[len]`, the interface
+type is `T checked[len]`.  The implied interface type for `dest` in `strncpy` is `_Array_ptr<char>`.
+
+A bounds declaration can be combined with an interface type in the case where the implied type is not the right 
+checked type.  Combined declarations are needed for nested pointers: `int **` might need to have the interface type `_Array_ptr<_Ptr<int>>`.  They are also needed for`_Nt_array_ptr` interface types that have a bounds other
+than `count(0)`.
+
 The function `fread` can be given the bounds-safe interface:
  ```
  size_t fread(void * restrict p : byte_count(size * nmemb),
@@ -108,7 +124,7 @@ void *memcpy(void * restrict dest : byte_count(n),
              const void * restrict src : byte_count(n),
              size_t n) : bounds(dest, (_Array_ptr<char>) dest + n);
 ```
-Note that with this bounds-safe inerface `dest` and `src` both have
+Note that with this bounds-safe interface, `dest` and `src` both have
 the interface type `_Array_ptr<void>`.  This means that calls to
 `memcpy` may not preserve type safety.  We can provide a bounds-safe
 interface that does better than this, which we describe later.
@@ -127,8 +143,8 @@ void qsort(void *base, size_t nmemb, size_t size,
 `compar` is a pointer to a function that takes two `void *` pointers
 and returns an integer.  The pointers are pointers to elements
 of the array.  The function type should be read from inside (closest
-to the identifer) outward.: `(*compar)` means that `compar` is a pointer to ...`, where
-`...` is the function type `int (const void *, const void *)`;
+to the identifer) outward.: `(*compar)` means that `compar` is a pointer to `...`, where
+`...` is the function type `int (const void *, const void *)`.
 `qsort` can be given the following bounds-safe interface:
 ```
 void qsort(void *base : byte_count(nmemb * size),
@@ -136,7 +152,7 @@ void qsort(void *base : byte_count(nmemb * size),
            int ((*compar)(const void *, const void *)) :
              itype(_Ptr<int (_Ptr<const void>, _Ptr<const void>)>));
 ```
-In this case, `compar` has a bounds-safe interface type that is
+In this case, `compar` has a bounds-safe interface type that is a
 `_Ptr` to a function type that takes two void pointer arguments
 and returns an integer.
 
@@ -194,7 +210,7 @@ is converted implicitly to the unchecked type of the parameter.
 has a bounds-safe interface, and the expression in the return statement
 has a checked type, the expression is converted to an unchecked type.
 
-In all these cases, if bounds are declared vy the bounds-safe interface,
+In all these cases, if bounds are declared by the bounds-safe interface,
 the converted expression must meet them.  This enforces that checked
 pointers meet the bounds requirements of functions, variables, or members.
 
