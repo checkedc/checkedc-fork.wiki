@@ -1,4 +1,4 @@
-## Overview
+# Overview
 
 Programmers declare bounds for variables and members with `_Array_ptr`, 
 `_Nt_array_ptr`, or  incomplete checked array types as part of variable
@@ -35,7 +35,7 @@ with a ':' and a bounds expression.  The return bounds can refer
 to any parameter.  They can also refer to the special symbol
 `_Return_value`, which is the return value of the function.
 
-## Examples
+# Examples
 ```
 // Function taking pointer to 5 integers.
 int f(_Array_ptr<int> p : count(5));
@@ -65,7 +65,7 @@ struct VarArr {
 };
 ```
 
-## Keeping bounds declarations valid
+# Keeping bounds declarations valid
 
 A bounds declaration for a variable or an object member is valid:
 * If the declared bounds are within the bounds of an object at runtime.
@@ -138,7 +138,7 @@ done using checked pointers because the write to the
 adjacent member will not be allowed (it will fail the
 bounds check), but it could be done using unchecked pointers.
 
-## Narrowing and widening of bounds
+# Narrowing and widening of bounds
 
 It is OK to narrow the bounds of a pointer.   This is useful when a function only
 operates over a portion of data.  Consider a function that checks that integrity
@@ -170,7 +170,7 @@ if (*p) {
 }
 ```
 
-## Bounds declaration checking
+# Bounds declaration checking
 
 Bounds declarations are checked at compile-time at
 variable declarations, after assignments, and at 
@@ -224,7 +224,7 @@ arguments into the parameter bounds.  If the arguments
 have side-effects, the compiler introduces (symbolic)
 temporaries.
 
-### Reasoning about bounds expressions.
+## Reasoning about bounds expressions.
 
 The bounds declaration checking algorithm reasons about:
 1. Expressions that are equivalent (always compute the same value.)
@@ -258,7 +258,7 @@ equivalent to the other expression.  Value-preserving operations include:
  drawn about truth or falseness.  If they are equivalent, the
  compiler checks that c1 <= c2 and d1 >= d2.
 
-### Bounds declaration checking after assignments
+## Bounds declaration checking after assignments
 
 To check bounds declarations after assignments, we begin with
 bounds that are true in the program state before the
@@ -293,4 +293,3 @@ x is an unsigned integer, the prior value of `x` is `x - 1`. For those assignmen
 the original variable is replaced with the inverted expression.
 2. For all other assignments, any bounds using a variable
 updated by those assignment are changed to `bounds(unknown)`
-

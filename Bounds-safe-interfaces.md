@@ -1,6 +1,6 @@
-## Overview
+# Overview
 
-Checked C is designed so that programs can be changed to use checked pointers
+The Checked C extension is designed so that programs can be changed to use checked pointers
 and arrays in an incremental fashion.  A programmer can change just a few 
 lines at a time and still have a working program.  This matches the way that
 software is developed and maintained.  However, incremental conversion is
@@ -23,6 +23,10 @@ what is expected in the context where it is used.   Informally, if an unchecked
 type is expected, the type remains as the original type.  If a checked type is
 expected, the type in the bounds-safe interface is used.  We describe the precise
 rules for what type is used below.
+
+# Writing bounds-safe interfaces
+
+## Interface types
 
 To add a bounds-safe interface to an existing declaration, a programmer 
 redeclares an entity with additional information.   The most
@@ -76,6 +80,8 @@ On Linux, the `'stdin` can be given the follwing bounds-safe interface:
 ```
 FILE *stdin : itype(_Ptr<FILE>);
 ```
+## Bounds declarations
+
 If an entity with an unchecked pointer type is actually a pointer to an array,
 it can be given a bounds declaration.  If no interface type is specified for
 the entity, this implies that the interface type is an `_Array_ptr` to the
@@ -107,19 +113,21 @@ the interface type `_Array_ptr<void>`.  This means that calls to
 `memcpy` may not preserve type safety.  We can provide a bounds-safe
 interface that does better than this, which we describe later.
 
+## Function types
+
 A programmer can also provide bounds-safe interfaces for function types.
 This is done the same way as for function declarations, by providing
 bounds-safe interfaces for parameters and the return value.  For
-example, `qsort` takes a comparison function and uses it sorts an
+example, `qsort` takes a comparison function and uses it to sort an
 array of values:
 ```
 void qsort(void *base, size_t nmemb, size_t size,
            int ((*compar)(const void *, const void *)));
 ```
-`compar` is a pointer to a function that takes two `void *` pointer
+`compar` is a pointer to a function that takes two `void *` pointers
 and returns an integer.  The pointers are pointers to elements
-of the array.  The fucntion type should be right from inside to
-out:  `(*compar)` means that `compar` is a pointer to ...`, where
+of the array.  The function type should be read from inside (closest
+to the identifer) outward.: `(*compar)` means that `compar` is a pointer to ...`, where
 `...` is the function type `int (const void *, const void *)`;
 `qsort` can be given the following bounds-safe interface:
 ```
@@ -135,27 +143,22 @@ and returns an integer.
 Note that we can do even better and replace the `_Ptr<void>` types
 with type-safe constructs.
 
+# Rules for bounds-safe interface typing in unchecked scopes
 
-## Rules for bounds-safe interface typing in unchecked scopes
+In the Checked C extension, implicit conversions between different kinds of pointer types
+are [allowed](https://github.com/Microsoft/checkedc/wiki/Implicit-type-conversions)
+at assignments, function calls, and return statements.
 
-In C, casts can be inserted implicitly at three places in programs:
-assignments, function calls, and return statements.  
-In Checked C,
-an expression with an unchecked pointer type can be cast implicitly
-to a checked ponter type if:
-- The expression occurs as the right-hand side of an assignment
-and the left-hand side has a checked pointer type.
-- The expression occurs as the argument to a call and the parameter
-has a checked pointer type.
-- The expression occurs in a return statement and the return type
-of the enclosing function is a checked pointer type.
+## Unchecked to checked conversions
 
-In all these cases, the unchecked expression must meet any bounds
-requirements of the checked pointer. When inferring a bounds
-expression for an expression, if a variable with unchecked pointer type occurs
-in the expression and the variable has a bounds declared in a bound-safe
-interface, the bounds declaration is assumed to be true.  This code
-is allowed:
+When an expression with unchecked pointer type is converted implicitly to
+an checked pointer type, the expression must meet any target bounds
+requirements for the checked pointer.   Bounds-safe interfaces are used
+during inference of bounds for the expression.   If a variable with unchecked 
+pointer type occurs in the expression and the variable has a bounds-safe interface
+that declares bounds, those bounds are trusted and assumed to be true.
+
+Ths code is allowed:
 ```
 void f(char *buf : count(n)) {
    _Array_ptr<char> c : count(n) = buf;
@@ -173,39 +176,36 @@ void g(char *buf) {
 ```
 At the assignment to `d`, `buf` is cast implicitly to an `_Array_ptr`.
 However, it has no bounds declared, so it fails to meet the bounds requirement
-on `d` of `count(n)`.  The code is rejected by the compiler.
+for `d` of `count(n)`.  The code is rejected by the compiler.
 
-Normally, a checked pointer cannot be converted implicitly to an unchecked
-pointer.  This prevents bounds checking from being silently subverted.   However,
-if a bounds-safe interface is present, we do allow a checked pointer to be
-converted implicitly:
+## Checked to unchecked conversions
+
+A checked pointer can be converted implicitly to an unchecked ponter
+only when a bounds-safe interface is present.  Here are the rules:
 - If the left-hand side of an assignment is a variable with a bounds-safe
 interface or a member reference with a bounds-safe interface, and the right-hand
-side expression has a checked pointer type, the right-hand expression can
-be converted to an unchecked pointer type.
-- Similarly, at calls, we determine the function type of the function being
-called.  If a parameter of the function type has a bounds-safe interface, 
-and the corresponding argument expression has a checked type,  the argument
-expression is converted implicitly to the unchecked type of the parameter.
+side expression has a checked pointer type, the right-hand side expression is
+converted implicitly to the unchecked pointer type.
+- Similarly, at calls, the function type of the function being
+called is determined.  If a parameter has a bounds-safe interface, 
+and the corresponding argument has a checked type,  the argument
+is converted implicitly to the unchecked type of the parameter.
 - At return statements, if the return value for the enclosing function
 has a bounds-safe interface, and the expression in the return statement
 has a checked type, the expression is converted to an unchecked type.
 
-In all these cases, if bounds are declared in the bounds-safe interface,
+In all these cases, if bounds are declared vy the bounds-safe interface,
 the converted expression must meet them.  This enforces that checked
-pointers meet the requirements of functions, variables, or members.
+pointers meet the bounds requirements of functions, variables, or members.
 
-For example, for 'emcpy`, for example, this prevents `memcpy` from
-being called with `_array_ptr` values that are do not point to at
-least `n` bytes of data:
+For example, this prevents `memcpy` from being called with `_Array_ptr` 
+values that are do not point to enough data.  The following code is correct:
 ```
 int a _Checked[3] = {0, 1, 2}
 int b _Checked[3] = {3, 4, 5};
 memcpy(a, b, sizeof(int) * 3); // correct
-
+```
+while the following code is rejected:
 int c _Checked[2] = { 6, 7 };
 memcpy(a, c, sizeof(int*) * 3); // error.
 ```
-
-
-
