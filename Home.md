@@ -1,6 +1,8 @@
 # Welcome
 
-Welcome to the Checked C Wiki!  The goal of the Checked C project is
+Welcome to the Checked C Wiki!
+
+The goal of the Checked C project is
 to improve system programming by making fundamental improvements to C, the most
 widely-used system programming language.  C was invented more than 40 years ago and
 at the time, it was a big step up over assembly code.   As a community, we've learned a lot since
