@@ -3,27 +3,36 @@
 With the Checked C extension, bounds checking and null pointer checking is tied
 to the type of a pointer or an array.  `_Array_ptr` types have bounds checking and null
 checking, `_Ptr` types have null checking, and checked array types have bounds checking.
+Intermixing checked and unchecked pointers can be dangerous: unchecked pointers
+can corrupt memory, including checked pointers.  Type casts involving pointers
+can be dangerous because it can lead to memory corruption via checked scopes.
 
-To guarantee that all memory accesses in a region of code are checked, a `_Checked` scope
-can be used.  This restricts the pointer and array types that can
+Checked scopes provide compile-time checking that programs (or regions of programs) are 
+free of unchecked pointer or array accesses or pointer type casts that could lead
+to memory corruption.  There are two kinds of checked scopes: bounds-checked checked
+scopes and memory-safe checked scopes.  Memory-safe checked scopes are the default:
+they are designated as `_Checked` scope.  A programmer may choose a lower level of
+checking by using bounds-checked checked scopes, designed by `_Checked _Bounds_only`.
+
+Both kinds of checked scope restrict  the pointer and array types that can
 be used in that region to checked pointer and array types and
 unchecked pointer and array types with bounds-safe interfaces.
 
 A checked scope can be declared in the following ways:
-- Using a checked compound statement: `_Checked { ... }`
-- Using a pragma: `#pragma CHECKED_SCOPE ON`. This can be used at the top-level of a file
- to make the rest of the file be in a checked scope.  It can also be used within a compound
+- Using a checked compound statement: `_Checked { ... }` or `_Checked _Bounds_only { ... }`.
+- Using a pragma: `#pragma CHECKED_SCOPE on` or `#pragma CHECKED_SCOPE _Bounds_only`. This can be used 
+ at the top-level of a file  to make the rest of the file be in a checked scope.  It can also be used within a compound
  statement, in which case it is in effect for the remainder of the scope.
-- As a declaration specifier on a function: `extern _Checked int f(void) { ... }`.  In this
-case, the declaration of the function's parameters, return type, and body are within a checked
-scope.
+- As a declaration specifier on a function: `extern _Checked int f(void) { ... }` or
+`extern _Checked _Bounds_only int(fvoid) { ... }`.  In this case, the declaration of
+the function's parameters, return type, and body are within a checked scope.
 
 ## Examples
 A function can be declared in a checked scope in the following ways.
 The checked scope enforces that the parameters and return types
 must be checked types or have bounds-safe interfaces:
 ```
-#pragma CHECKED_SCOPE ON
+#pragma CHECKED_SCOPE on
 void f(_Array_ptr<int> p : count(len), int len);
 ```
 or
@@ -35,14 +44,14 @@ A bounds-safe interface is OK:
 ```
 _Checked void g(int *p : count(len), int len);
 ```
-An unchecked pointer without a bounds-safe itnerface is not OK:
+An unchecked pointer without a bounds-safe interface is not OK:
 ```
 _Checked void g(int *p, int len);  // error.
 ```
 
 A function can be defined in a checked scope in similar ways:
 ```
-#pragma CHECKED_SCOPE ON
+#pragma CHECKED_SCOPE on
 void f(_Array_ptr<int> p : count(len), int len) { ... }
 ```
 or
@@ -50,10 +59,13 @@ or
 _Checked void f(_Array_ptr<int>> p: count(len), int len) { ... }
 ```
 
-# Additional checking
+# Checking
 
-In checked scopes, the following is not allowed also:
+## All checked scopes
 
+In all checked scopes, unchecked pointer and array types are only allowed when
+used in a bound declaration with a bounds-safe interface.  The following is
+not allowed:
 - Declarations or uses of function without prototypes.  A function prototype
 declares the expected types for arguments. In C, the function `int f()` is a
 function that has no prototype declared.  For functions where no prototype is
@@ -65,6 +77,19 @@ there is no way to guarantee that arguments are used at their correct type.
 - Not returning a value when is expected for a function.
 - Returning a value when none is expected for a function.
 - The `_Assume_bounds_cast` operator.
+
+## Memory-safe checked scopes
+
+For memory-safe checked scopes, casts involving pointer types are restricted:
+- Implicit casts between void pointers and other pointer types are not allowed.
+- Casts between void pointer types and other pointer types are only allowed when
+the other pointer types do not point to data containing checked pointers.  In
+other words, the pointer types must point to integers, floating-point numbers,
+or structs containing only integers and floating-point numbers.
+- Casts between different types are only allowed when those types are structurally identical with
+respect to checked pointers and bounds declarations on struct members.
+- Member of union types must meet the same structural identical requirements as casts
+between different types.
 
 # Unchecked scopes
 
@@ -83,12 +108,12 @@ scope, an unchecked scope can be declared in the following ways:
 A function can be defined in a checked scope, yet the body of the function can
 remain unchecked for later conversion:
 ```
-#pragma CHECKED_SCOPE ON
+#pragma CHECKED_SCOPE off
 void f(_Array_ptr<int> p : count(len), int len) _Unchecked { ... }
 ```
 
 # Syntax and static checking subtleties
 
 The keywords ` _Checked` and `_Unchecked` are treated as declaration specifiers unless
-they are followed by the `[' or `{` tokens.  They are only allowed as declaration
+they are followed by the `[` or `{` tokens.  They are only allowed as declaration
 specifiers on functions.
