@@ -3,20 +3,20 @@
 With the Checked C extension, bounds checking and null pointer checking is tied
 to the type of a pointer or an array.  `_Array_ptr` types have bounds checking and null
 checking, `_Ptr` types have null checking, and checked array types have bounds checking.
+
 Intermixing checked and unchecked pointers can be dangerous: unchecked pointers
 can corrupt memory, including checked pointers.  Type casts involving pointers
-can be dangerous because it can lead to memory corruption via checked scopes.
+can be dangerous because they can lead to memory corruption via checked scopes.
 
-Checked scopes provide compile-time checking that programs (or regions of programs) are 
-free of unchecked pointer or array accesses or pointer type casts that could lead
-to memory corruption.  There are two kinds of checked scopes: bounds-checked checked
-scopes and memory-safe checked scopes.  Memory-safe checked scopes are the default:
-they are designated as `_Checked` scope.  A programmer may choose a lower level of
-checking by using bounds-checked checked scopes, designed by `_Checked _Bounds_only`.
-
-Both kinds of checked scope restrict  the pointer and array types that can
-be used in that region to checked pointer and array types and
-unchecked pointer and array types with bounds-safe interfaces.
+Checked scopes check that programs (or regions of programs) are 
+free of unchecked pointer or array accesses and pointer type casts that could 
+lead to memory corruption.  There are two kinds of checked scopes: memory-safe checked
+scopes and bounds-checked checked scopes.
+- Memory-safe checked scopes are the default kind of checked scope: 
+they are designated by  `_Checked`.  They enforce bounds-checking and restrict type
+casts that could lead to memory corruption.
+- A programmer may choose a lower level of checking by using bounds-checked checked scopes, 
+designated by `_Checked _Bounds_only`.  These only enforce bounds checking.
 
 A checked scope can be declared in the following ways:
 - Using a checked compound statement: `_Checked { ... }` or `_Checked _Bounds_only { ... }`.
@@ -112,8 +112,17 @@ remain unchecked for later conversion:
 void f(_Array_ptr<int> p : count(len), int len) _Unchecked { ... }
 ```
 
+# Saving and restoring checked scope state.
+
+The checked scope state at a point in a program can be saved using `#pragma CHECKED_SCOPE push`.  
+It can be restored using `#pragma CHECKED_SCOPE pop`.   This is useful when writing header files 
+that make declarations within a checked scope to enforce the presence of bounds-safe interfaces.
+The header files may be included in checked or unchecked scopes and should not alter the
+enclosing checked scope state.
+
 # Syntax and static checking subtleties
 
 The keywords ` _Checked` and `_Unchecked` are treated as declaration specifiers unless
 they are followed by the `[` or `{` tokens.  They are only allowed as declaration
 specifiers on functions.
+
