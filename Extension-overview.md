@@ -53,9 +53,9 @@ argument functions and functions without prototypes are not allowed.
 Casts involving pointer types propagate bounds information, but do not
 maintain type safety.
 - Memory-safe checked scopes add restrictions on casts involving
-pointer types.  For void pointer types, the restrictions disallow implicit casts to or from the
-void pointer type and only allow explicit casts between void pointers and pointers to "plain-old data".
-These restrictions prevent memory-safety violations (assuming that memory allocation
+pointer types.  For void pointers, the restrictions disallow implicit casts to or from 
+void pointers and only allow explicit casts between void pointers and pointers to "plain-old data".
+The restrictions prevent memory-safety violations (assuming that memory allocation
 and deallocation is correct).  
 
 Memory-safe checked scopes are the default kind of checked scope.
