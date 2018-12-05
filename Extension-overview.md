@@ -45,17 +45,17 @@ To prevent these problems over regions of programs or entire
 programs, Checked C introduces checked scopes.   There are two
 kinds of checked scopes, which provide different levels of checking:
 bounds-safe checked scopes and memory-safe checked scopes.
-In bounds-safe checked scopes, declarations can use only
+- In bounds-safe checked scopes, declarations can use only
 checked pointer and array types, or they must have bounds-safe interfaces
 that describe the checked types to use.  Unchecked pointer and array
-types cannot be used.  This enforce bounds checking.
-Memory-safe checked scopes add restrictions on type
-casting and do not allow implicit casts to void.  This
-prevents memory-safety violations (assuming that memory allocation
+types cannot be used.  This enforces bounds checking.
+- Memory-safe checked scopes add restrictions on type
+casting and do not allow implicit casts to or from the void pointer type.
+The restriction prevent memory-safety violations (assuming that memory allocation
 and deallocation is correct).  Memory-safe checked scopes are the
 default kind of checked scope.
 
-Programmers can use unchecked scopes within checked scope if
+Programmers can use unchecked scopes within checked scopes if
 necessary.
 
 # Generic functions
