@@ -48,13 +48,17 @@ bounds-checked checked scopes and memory-safe checked scopes.
 - In bounds-checked checked scopes, declarations can use only
 checked pointer and array types, or they must have bounds-safe interfaces
 that describe the checked types to use.  Unchecked pointer and array
-types cannot be used.  This enforces bounds checking.
-- Memory-safe checked scopes add restrictions on type
-casting and do not allow implicit casts to or from the void pointer type.
-The restriction prevent memory-safety violations (assuming that memory allocation
-and deallocation is correct).  Memory-safe checked scopes are the
-default kind of checked scope.
+types cannot be used.  This enforces bounds checking.  Calls to variable
+argument functions and functions without prototypes are not allowed.
+Casts involving pointer types propagate bounds information, but do not
+maintain type safety.
+- Memory-safe checked scopes add restrictions on casts involving
+pointer types.  For void pointer types, the restrictions disallow implicit casts to or from the
+void pointer type and only allow explicit casts between void pointers and pointers to "plain-old data".
+These restrictions prevent memory-safety violations (assuming that memory allocation
+and deallocation is correct).  
 
+Memory-safe checked scopes are the default kind of checked scope.
 Programmers can use unchecked scopes within checked scopes if
 necessary.
 
