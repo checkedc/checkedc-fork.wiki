@@ -6,7 +6,7 @@ checking, `_Ptr` types have null checking, and checked array types have bounds c
 
 Intermixing checked and unchecked pointers can be dangerous: unchecked pointers
 can corrupt memory, including checked pointers.  Type casts involving pointers
-can be dangerous because they can lead to memory corruption via checked scopes.
+can be dangerous because they can lead to memory corruption via type confusion.
 
 Checked scopes check that programs (or regions of programs) are 
 free of unchecked pointer or array accesses and pointer type casts that could 
