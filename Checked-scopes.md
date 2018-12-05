@@ -24,7 +24,7 @@ A checked scope can be declared in the following ways:
  at the top-level of a file  to make the rest of the file be in a checked scope.  It can also be used within a compound
  statement, in which case it is in effect for the remainder of the scope.
 - As a declaration specifier on a function: `extern _Checked int f(void) { ... }` or
-`extern _Checked _Bounds_only int(fvoid) { ... }`.  In this case, the declaration of
+`extern _Checked _Bounds_only int f(void) { ... }`.  In this case, the declaration of
 the function's parameters, return type, and body are within a checked scope.
 
 ## Examples
