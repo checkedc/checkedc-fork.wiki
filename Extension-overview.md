@@ -44,8 +44,8 @@ memory corruption via type confusion.
 To prevent these problems over regions of programs or entire
 programs, Checked C introduces checked scopes.   There are two
 kinds of checked scopes, which provide different levels of checking:
-bounds-safe checked scopes and memory-safe checked scopes.
-- In bounds-safe checked scopes, declarations can use only
+bounds checked scopes and memory-safe checked scopes.
+- In bounds checked scopes, declarations can use only
 checked pointer and array types, or they must have bounds-safe interfaces
 that describe the checked types to use.  Unchecked pointer and array
 types cannot be used.  This enforces bounds checking.
