@@ -114,8 +114,8 @@ void f(_Array_ptr<int> p : count(len), int len) _Unchecked { ... }
 
 # Saving and restoring checked scope state.
 
-The checked scope state at a point in a program can be saved using `#pragma CHECKED_SCOPE push`.  
-It can be restored using `#pragma CHECKED_SCOPE pop`.   This is useful when writing header files 
+The checked scope state at a point in a program can be saved using `#pragma CHECKED_SCOPE push`.
+It can be restored using `#pragma CHECKED_SCOPE pop`.  This is useful when writing header files 
 that make declarations within a checked scope to enforce the presence of bounds-safe interfaces.
 The header files may be included in checked or unchecked scopes and should not alter the
 enclosing checked scope state.
