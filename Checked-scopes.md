@@ -1,24 +1,28 @@
 # Overview
 
-With the Checked C extension, bounds checking and null pointer checking is tied
+Checked scopes provide a way for programmers to opt-in to bounds
+checking or memory-safety for a region of a program or an entire
+program. A program is memory-safe if pointers are only
+used to access memory within the bounds of objects.
+
+In the Checked C extension, bounds checking and null pointer checking are tied
 to the type of a pointer or an array.  `_Array_ptr` types have bounds checking and null
 checking, `_Ptr` types have null checking, and checked array types have bounds checking.
+We want a way of ensuring that only checked pointers are used in a region
+of a program.  Unchecked pointers are dangerous because they can corrupt
+memory, including memory that contains checked pointers.  Type casts involving
+pointers are also dangerous because they can lead to memory corruption via type confusion.
 
-Intermixing checked and unchecked pointers can be dangerous: unchecked pointers
-can corrupt memory, including checked pointers.  Type casts involving pointers
-can be dangerous because they can lead to memory corruption via type confusion.
-
-Checked scopes check that programs (or regions of programs) are 
-free of unchecked pointer or array accesses and pointer type casts that could 
-lead to memory corruption.  There are two kinds of checked scopes: memory-safe checked
-scopes and bounds-checked checked scopes.
+Checked scopes provide a way to enforce these restrictions.   There are two kinds of checked
+scopes: memory-safe checked scopes and bounds-checked checked scopes.
 - Memory-safe checked scopes are the default: 
-they are designated by  `_Checked`.  They enforce bounds-checking and restrict type
-casts that could lead to memory corruption.
+they are designated by  `_Checked`.  They enforce bounds-checking and null checking.
+They restrict type casts that could lead to memory corruption.
 - A programmer may choose a lower level of checking by using bounds-checked checked scopes, 
-designated by `_Checked _Bounds_only`.  These only enforce bounds checking.
+designated by `_Checked _Bounds_only`.  These only enforce bounds checking and null-pointer
+checking.
 
-A checked scope can be declared in the following ways:
+A checked scope can be declared:
 - Using a checked compound statement: `_Checked { ... }` or `_Checked _Bounds_only { ... }`.
 - Using a pragma: `#pragma CHECKED_SCOPE on` or `#pragma CHECKED_SCOPE _Bounds_only`. This can be used 
  at the top-level of a file  to make the rest of the file be in a checked scope.  It can also be used within a compound
@@ -64,7 +68,9 @@ _Checked void f(_Array_ptr<int>> p: count(len), int len) { ... }
 ## All checked scopes
 
 In all checked scopes, unchecked pointer and array types are only allowed when
-used in a bound declaration with a bounds-safe interface.  The following is
+used in a bound declaration with a bounds-safe interface.
+
+The following is
 not allowed:
 - Declarations or uses of function without prototypes.  A function prototype
 declares the expected types for arguments. In C, the function `int f()` is a
