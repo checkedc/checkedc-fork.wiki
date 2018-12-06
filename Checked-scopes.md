@@ -12,7 +12,7 @@ Checked scopes check that programs (or regions of programs) are
 free of unchecked pointer or array accesses and pointer type casts that could 
 lead to memory corruption.  There are two kinds of checked scopes: memory-safe checked
 scopes and bounds-checked checked scopes.
-- Memory-safe checked scopes are the default kind of checked scope: 
+- Memory-safe checked scopes are the default: 
 they are designated by  `_Checked`.  They enforce bounds-checking and restrict type
 casts that could lead to memory corruption.
 - A programmer may choose a lower level of checking by using bounds-checked checked scopes, 
