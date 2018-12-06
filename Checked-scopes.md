@@ -129,7 +129,7 @@ specifiers on functions.
 
 # Limitations
 
-Memory-safe checked scopes assume that memory management is done correctly, i.e. they are no use-after-free
+Memory-safe checked scopes assume that memory management is done correctly, that is, there are no use-after-free
 errors.   They also assume that concurrency is done correctly: data races when updating struct members could
 result in an update being torn: two members being updated by different threads, causing bounds information
 to become inconsistent.
