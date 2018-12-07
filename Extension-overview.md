@@ -67,11 +67,11 @@ necessary.
 The Checked C extension adds generic functions and generic function types.
 Generic functions provide a safe alternative to some uses of void pointer
 types for function argument and return types.  Void pointers are well-known
-as a way to bypass static typechecking; functions that take or return void pointers
-such as `memcpy` also bypass static typechecking.  Uses of void pointers and
-calls to functions that take void pointer arguments can easily be the sources of type
-confusion errors.  A type confusion error is when data of one type is used when
-data of another type is expected.
+to bypass static typechecking. Functions that take or return void pointers
+(such as `memcpy`) also bypass static typechecking.   This is dangerous
+because it can lead to type confusion errors.   A type confusion error is when
+data of one type is used where data of another type is expected.  This
+can lead to memory corruption or data disclosure.
 
 With a generic function, a programmer can express that a function can operate
 over any kind of pointer type, just like a function that takes or returns void
