@@ -36,9 +36,9 @@ checking is done.
 # Checked scopes
 
 Intermixing checked and unchecked pointers can be 
-dangerous: unchecked pointers can corrupt memory and can indirectly
+problematic: unchecked pointers can corrupt memory and can indirectly
 cause checked pointer accesses to miss errors.  Pointer
-casts can be dangerous too because they can lead to
+casts can be problematic too because they can lead to
 memory corruption via type confusion.
 
 To prevent these problems over regions of programs or entire
@@ -67,10 +67,11 @@ necessary.
 The Checked C extension adds generic functions and generic function types.
 Generic functions provide a safe alternative to some uses of void pointer
 types for function argument and return types.  Void pointers are well-known
-to be dangerous to use; so are functions that take or return void pointers
-such as `memcpy`.  Calls to such functions can easily be the sources of type
-confusion errors, where data of one type is used when data of another type is
-intended.
+as a way to bypass static typechecking; functions that take or return void pointers
+such as `memcpy` also bypass static typechecking.  Uses of void pointers and
+calls to functions that take void pointer arguments can easily be the sources of type
+confusion errors.  A type confusion error is when data of one type is used when
+data of another type is expected.
 
 With a generic function, a programmer can express that a function can operate
 over any kind of pointer type, just like a function that takes or returns void
