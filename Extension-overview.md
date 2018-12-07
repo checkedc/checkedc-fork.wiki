@@ -98,6 +98,7 @@ see the PDF of the
 - [Conversion operations](https://github.com/Microsoft/checkedc/wiki/Conversion-operations)
 - [Bounds-safe interfaces](https://github.com/Microsoft/checkedc/wiki/Bounds-safe-interfaces)
 - [Checked scopes](https://github.com/Microsoft/checkedc/wiki/Checked-scopes)
+- [Generic functions](https://github.com/Microsoft/checkedc/wiki/Generic-functions)
 
 For Checked C sample code, see the
 [samples directory](https://github.com/Microsoft/checkedc/tree/master/samples).
