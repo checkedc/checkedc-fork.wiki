@@ -17,9 +17,13 @@ void pointers can have the some problems, with incorrect conversions at calls to
 ## Type variables
 
 Generic functions can also operate over any pointer type.  However, instead of using the void pointer type, they
-use _type variables_ to represent unknown types.  A type variable can be used anywhere a type may be used when
-build types types or in declarations. Type variables, like the void pointer type, are incomplete types.
-They cannot be used as the type of a member or a variable.  However, they can be used in pointer types. 
+use _type variables_ to represent unknown types.
+
+A type variable can be used anywhere a type may be used when building types
+or in declarations. Type variables are incomplete types, like the void pointer type.
+They cannot be used as the type of a member or a variable.  However, they can be used
+in pointer types. 
+
 Type variables can be used to express constraints: if two arguments must point to values of the same type, the same
 type variable can be used.
 
