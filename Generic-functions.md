@@ -52,16 +52,46 @@ To use `alloc`, we need to pass an additional type parameter:
 ```
 _Array_ptr<int> arr : count(5) = alloc<int>(sizeof(int) * 5);
 ```
-The type parameters are passed separately from regular arguments, by following the generic function
-with a list of one or more types enclosed in `<` and `>'.   This is a syntactic extension to existing C: 
+The type parameters are passed before regular arguments, by following the generic function
+with a list of one or more types enclosed in `<` and `>`.   This is a syntactic extension to existing C: 
 the `<` operator cannot be followed currently by a type name.
 
 # Generic bounds-safe interfaces
 
 C already has standard library functions for allocating and copying data.  _Generic
 bounds-safe interfaces_ allow existing functions to be redeclared so that are 
-optionally treated as being a generic function.
+optionally treated as being generic functions when used with checked pointer types.
+This is done by using `_Itype_for_any` 
+in place of `_For_any` and specifying bounds-safe interfaces for parameters or the
+return value.
 
+For example, `malloc` is given the generic bounds-safe interface:
+```
+_Itype_for_any<T> void * _Array_ptr<T>(size_t s) : itype(_Array_ptr<T>) byte_count(s);
+```
+The `itype(_Array_ptr<T>)` provides an alternate return type to use in
+place of the return `void *`.
+(Note that this example is slightly simplified: we have omitted the `restrict`
+keyword that appears in the official C11 declaration of `malloc`.)
+
+In a checked scope, `_Itype_for_any` turns into `_For_any` and the bounds-safe interface
+types for parameters and return types are used in place of the original types:
+```
+_For_any<T> _Array_ptr<T> _Array_ptr<T>(size_t s) : byte_count(s);
+```
+In a checked scope, programmers must supply type arguments for calls to `malloc`:
+```
+_Array_ptr<int> arr : count(5) = malloc<int>(sizeof(int) * 5);
+```
+In an unchecked scope, programmers can omit type arguments and use the
+function as before:
+```
+int *arr = malloc(sizeof(int) * 5);
+```
+Programmers can also supply type arguments when using checked pointers.
+```
+_Array_ptr<int> arr : count(5) = malloc<int>(sizeof(int) * 5);
+```
 
 # Future work
 
