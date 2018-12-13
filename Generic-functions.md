@@ -4,7 +4,7 @@
 
 C has functions that operate over any pointer type, such as `memcpy`.  These functions have parameters with the void pointer type.  Static type checking is lost when the void pointer type is used because any pointer type can be 
 converted implicitly to or from the void pointer type.  A conversion from the void pointer type could be incorrect,
-which  could lead to memory corruption or an invalid memory read.
+which could lead to memory corruption or an invalid memory read.
 
 For example, a pointer to an integer on the stack could be converted to a void pointer, which could then be
 converted to a pointer to a struct with 4 pointer members.  A subsequent use of the struct pointer could incorrectly
@@ -26,7 +26,7 @@ type variable can be used.
 
 ## Parameterizing functions by type variables
 
-Generic function have type variables as additional parameters.  When a generic function is called, types
+Generic functions have type variables as additional parameters.  When a generic function is called, types
 must be passed as additional arguments to the function.  The type arguments determine the type at which
 the function is being used.  Type parameters and arguments are purely compile-time constructs.  They are not
 represented at run time.
@@ -45,16 +45,16 @@ _For_any(T) _Array_ptr<T> alloc(unsigned int s) : byte_count(s);
 ```
 In this example, `T` is a type variable.  `For_any(T)` means that `alloc` takes an additional type argument.
 The scope of `_For_any` extends to the end of the function declaration or definition.  The `: byte_count(s)` 
-declares the bounds for the return value of `alloc`.  In this case `alloc` return a pointer to `s` bytes of
+declares the bounds for the return value of `alloc`.  In this case `alloc` returns a pointer to `s` bytes of
 storage, or `NULL`.
 
-To use `alloc`, we need to pass an additional type parameter:
+To use `alloc`, we need to pass an additional type argument:
 ```
 _Array_ptr<int> arr : count(5) = alloc<int>(sizeof(int) * 5);
 ```
-The type parameters are passed before regular arguments, by following the generic function
+The type arguments are passed before regular arguments, by following the generic function
 with a list of one or more types enclosed in `<` and `>`.   This is a syntactic extension to existing C: 
-the `<` operator cannot be followed currently by a type name.
+the `<` operator cannot be followed currently by a type.
 
 # Generic bounds-safe interfaces
 
