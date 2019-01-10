@@ -36,6 +36,21 @@ A description of the extension features that we are implementing is
 The implementation status is 
 [here](https://github.com/Microsoft/checkedc-clang/wiki/Implementation-roadmap-and-status#status).
 
+# Example code
+
+- For some simple code, see the
+[samples directory](https://github.com/Microsoft/checkedc/tree/master/samples).
+- For some more complicated examples, see our Checked C translations of the
+[Olden](https://github.com/Microsoft/checkedc-llvm-test-suite/tree/master/MultiSource/Benchmarks/Olden)
+and [PtrDist](https://github.com/Microsoft/checkedc-llvm-test-suite/tree/master/MultiSource/Benchmarks/Ptrdist)
+benchmarks.
+- To see some real-world C code that has been converted to Checked C, see
+  - The Checked C [fork](https://github.com/Microsoft/checkedc-parson) of the  [parson](https://github.com/kgabis/parson/) JSon parser.
+  - The Checked C [branch](https://github.com/Microsoft/RIoT/tree/checkedc-translation) of the Microsoft Research Robust    Internet of Things (RIoT) [project](https://github.com/Microsoft/RIoT).  In this branch, the cryptography code has been converted to use Checked C.
+
+ 
+
+
 # Participating
 
 Checked C is an open-source project.  Anyone with time or interest can participate.
