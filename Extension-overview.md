@@ -100,9 +100,9 @@ see the PDF of the
 - [Checked scopes](https://github.com/Microsoft/checkedc/wiki/Checked-scopes)
 - [Generic functions](https://github.com/Microsoft/checkedc/wiki/Generic-functions)
 
-For Checked C sample code, see the
+# Examples
+
+For some simple code, see the
 [samples directory](https://github.com/Microsoft/checkedc/tree/master/samples).
-We have also most of the
-[Olden](https://github.com/Microsoft/checkedc-llvm-test-suite/tree/master/MultiSource/Benchmarks/Olden)
-and [PtrDist](https://github.com/Microsoft/checkedc-llvm-test-suite/tree/master/MultiSource/Benchmarks/Ptrdist)
-benchmarks to Checked C. Click on the links to browse the code.
+For benchmarks and real-world code examples, see our list of [examples](https://github.com/Microsoft/checkedc/wiki#example-code).
+
