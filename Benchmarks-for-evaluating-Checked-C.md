@@ -75,3 +75,20 @@ We used the following criteria for decide on the mix of programs to include in t
 * 20,000 lines of C code
 * Used all over the place at a low level
 * Old (1995), C systems code
+
+# Other interesting programs
+
+There are many other interesting C programs, ranging from tiny to very large.
+* [Parson](https://github.com/kgabis/parson)Parson.  A C library for parsing JSON files.  We have[Checked C version](https://github.com/Microsoft/checkedc-parson) of this parson.
+* CMake: this is a mixture of C and C++ code.  Last time, we checked it had about 600,000 lines of C code
+* Git: about 210,000 lines of C code
+* Linux kernel (to use as a benchmark for Checked C, we need this to compile reliably with clang.  The LLVM/clang community is working on this.
+* [NeoVim](https://github.com/neovim/neovim).
+* [OpenSSL](https://github.com/neovim/neovim).
+* [X.org](https://www.x.org).  About 3.3 millions of code, most of which is C.
+
+
+
+
+
+
