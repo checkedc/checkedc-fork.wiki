@@ -14,59 +14,57 @@ We used the following criteria for decide on the mix of programs to include in t
 
 # Selected programs
 
-## icecast
-
+## [http://icecast.org/](Icecast)
 * GPLv2
 * 17,000 lines of C code
 * Internet service, probably in decline 
 * Has had security issues.
 
-## libarchive
+## [libarchive](https://libarchive.org/)
 * Bugs have bound in this before using fuzzing.
 * 3-clause UC Regents license 
 * 145,000 lines of C code
 * Used all over the place at a low level
 * "mid-modern" (2004)
 
-## libtiff
+## [LibTIFF](http://libtiff.org/)
 * Very permissive license 
 * 66,000 lines of C code
 * Used all over the place at a low level
 * Initially developed in 1993?
 
-## libuv
+## [libuv](http://libuv.org/)
 * Library for asynchronous I/O, originally developed as the platform layer for Node.js
 * About 70,000 lines of C code (note: this is an old number and should be re-checked).
 
-## lua
-
-* Interpreter for LUA scripting language
+## [Lua](https://www.lua.org/)
+* Interpreter for Lua scripting language
 * About 22,000 lines of C code
 
-## Opus
+## [Opus](http://www.opus-codec.org/)
 
 * Open source codec for interactive speech/audio transmission over the Internet.
 * 70 ,000 lines of C code.
 
-## redis
+## [redis](https://redis.io/)
 
 * Very permissive license 
 * 94,000 lines of C code
 * Internet service in semi-popular use 
 * Slightly more modern (2009)
 
-## sqlite
+## [SQLite](https://sqlite.org)
 
 * Public domain
 * 130,000 lines of C code
 * Very robust and well tested
 
-## vsftpd
+## [vsftpd](https://security.appspot.com/vsftpd.html)
 * GPLv2
 * 16,000 lines of C code
 * Has a very good security track record and was written in a very defensive style with regards to memory management. It would be an interesting case study to contrast with something that isn't, like say libarchive.
 
-## zlib
+## [zlib](https://www.zlib.net/)
 * Pascal Cuoq of trust-in-soft is currently running a bug-finding effort on this project with tis-interpreter.
 * Very permissive license
 * 20,000 lines of C code
