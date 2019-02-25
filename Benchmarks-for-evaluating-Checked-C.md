@@ -14,12 +14,12 @@ We used the following criteria for decide on the mix of programs to include in t
 
 # Selected programs
 
-## zlib
-* Pascal Cuoq of trust-in-soft is currently running a bug-finding effort on this project with tis-interpreter.
-* Very permissive license
-* 19687 lines of C code
-* Used all over the place at a low level
-* Old (1995), C systems code
+## icecast
+
+* GPLv2
+* 17434 lines of C code
+* Internet service, probably in decline 
+* Has had security issues.
 
 ## libarchive
 * Bugs have bound in this before using fuzzing.
@@ -28,35 +28,43 @@ We used the following criteria for decide on the mix of programs to include in t
 * Used all over the place at a low level
 * "mid-modern" (2004)
 
-
-## redis
-
-* Very permissive license 
-* 93868 lines of C code
-* Internet service in semi-popular use 
-* Slightly more modern (2009)
-
 ## libtiff
 * Very permissive license 
 * 65912 lines of C code
 * Used all over the place at a low level
 * Initially developed in 1993?
 
-## vsftpd
-* GPLv2
-* 16414 lines of C code
-* Has a very good security track record and was written in a very defensive style with regards to memory management. It would be an interesting case study to contrast with something that isn't, like say libarchive.
+## lua
 
-## icecast
+* Interpreter for LUA scripting language
+* About 22,000 lines of C code
 
-* GPLv2
-* 17434 lines of C code
-* Internet service, probably in decline 
-* Has had security issues.
+## Opus
+
+* Open source codec for interactive speech/audio transmission over the Internet.
+* 70 ,000 lines of C code.
+
+## redis
+
+* Very permissive license 
+* 94,000 lines of C code
+* Internet service in semi-popular use 
+* Slightly more modern (2009)
 
 ## sqlite
 
 * Public domain
-* 130372 lines of C code
-* Very robust and well tested 
+* 130,000 lines of C code
+* Very robust and well tested
 
+## vsftpd
+* GPLv2
+* 16,000 lines of C code
+* Has a very good security track record and was written in a very defensive style with regards to memory management. It would be an interesting case study to contrast with something that isn't, like say libarchive.
+
+## zlib
+* Pascal Cuoq of trust-in-soft is currently running a bug-finding effort on this project with tis-interpreter.
+* Very permissive license
+* 19687 lines of C code
+* Used all over the place at a low level
+* Old (1995), C systems code
