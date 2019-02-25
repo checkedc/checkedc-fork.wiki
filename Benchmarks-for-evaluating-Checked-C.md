@@ -34,6 +34,10 @@ We used the following criteria for decide on the mix of programs to include in t
 * Used all over the place at a low level
 * Initially developed in 1993?
 
+## libuv
+* Library for asynchronous I/O, originally developed as the platform layer for Node.js
+* About 70,000 lines of C code (note: this is an old number and should be re-checked).
+
 ## lua
 
 * Interpreter for LUA scripting language
