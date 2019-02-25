@@ -1,5 +1,3 @@
-# Benchmarks for evaluating Checked C
-
 This page lists real-world programs that we have chosen to use to evaluate Checked C.    Our goal is to have a suite of 10 to 12 programs that we can use to evaluate Checked C and tools for converting existing code to use Checked C.
 
 The criteria for considering a program for inclusion in the evaluation suite are:
