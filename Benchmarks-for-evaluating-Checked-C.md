@@ -64,6 +64,11 @@ We used the following criteria for decide on the mix of programs to include in t
 * 16,000 lines of C code
 * Has a very good security track record and was written in a very defensive style with regards to memory management. It would be an interesting case study to contrast with something that isn't, like say libarchive.
 
+## [wolfSSL](https://www.wolfssl.com/)
+
+* Lightweight SSL library used in IoT and embedded space.
+* About 100,000 lines of C code (this line count needs to be double-checked).
+
 ## [zlib](https://www.zlib.net/)
 * Pascal Cuoq of trust-in-soft is currently running a bug-finding effort on this project with tis-interpreter.
 * Very permissive license
