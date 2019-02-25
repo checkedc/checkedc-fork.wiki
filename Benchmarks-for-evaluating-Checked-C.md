@@ -14,7 +14,7 @@ We used the following criteria for decide on the mix of programs to include in t
 
 # Selected programs
 
-## [http://icecast.org/](Icecast)
+## [Icecast](http://icecast.org/)
 * GPLv2
 * 17,000 lines of C code
 * Internet service, probably in decline 
