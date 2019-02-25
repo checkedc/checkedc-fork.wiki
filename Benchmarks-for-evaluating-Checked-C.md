@@ -17,20 +17,20 @@ We used the following criteria for decide on the mix of programs to include in t
 ## icecast
 
 * GPLv2
-* 17434 lines of C code
+* 17,000 lines of C code
 * Internet service, probably in decline 
 * Has had security issues.
 
 ## libarchive
 * Bugs have bound in this before using fuzzing.
 * 3-clause UC Regents license 
-* 144545 lines of C code
+* 145,000 lines of C code
 * Used all over the place at a low level
 * "mid-modern" (2004)
 
 ## libtiff
 * Very permissive license 
-* 65912 lines of C code
+* 66,000 lines of C code
 * Used all over the place at a low level
 * Initially developed in 1993?
 
@@ -65,6 +65,6 @@ We used the following criteria for decide on the mix of programs to include in t
 ## zlib
 * Pascal Cuoq of trust-in-soft is currently running a bug-finding effort on this project with tis-interpreter.
 * Very permissive license
-* 19687 lines of C code
+* 20,000 lines of C code
 * Used all over the place at a low level
 * Old (1995), C systems code
