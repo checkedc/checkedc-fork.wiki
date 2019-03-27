@@ -4,15 +4,15 @@ This document assumes the use of the [checkedc-clang compiler](https://github.co
 ## Convert Included Headers First
 Before doing any other conversion, change the included standard library headers to be the checked versions of these headers, e.g. `stdlib_checked.h`. There is a script called `update-includes.py` in the `checked-c-convert` utilities folder that will convert all the standard headers included in a list of input files.
 
-## Optionally, Make User of Automated Conversion Tools
+## Optionally, Make Use of Automated Conversion Tools
 The `checked-c-convert` utility will examine the source tree of a program and determine what items can be automatically converted to `ptr` types or have bounds-safe interfaces added. It takes a list of input files, similar to `update-includes.py`, that represents all source files used in the compilation of a program. The easiest way to produce such an input file is to use CMake's `EXPORT_COMPILE_COMMANDS` option to produce a `compile_commands.json` and then use the utility script `convert-commands.py` on that json file to convert it into the appropriate format. If the legacy code to be converted does not use CMake, there are other options, as documented in `checked-c-convert`'s [README](https://github.com/Microsoft/checkedc-clang/tree/master/tools/checked-c-convert/README.md). Ideally, the results of compilation before and after running `checked-c-convert` should be identical.
 `Checked-c-convert` can be re-run at other points after additional code has been changed, for further automated conversion help.
 
 ## Decide on structure interfaces before functions
-For programs that define their own data structs with pointer fields, making decisions on the conversion or bounds-safe interfacing of those fields ahead of time will prevent repeated or unnecessary work. Once the bounds are added to the field of a struct, any checked code making use of that strucut will then correctly flag unchecked variables that interact with it. As these issues are resolved, adding bounds-safe interfaces to the functions and their callers should be straightforward.
+For programs that define their own data structs with pointer fields, making decisions on the conversion or bounds-safe interfacing of those fields ahead of time will prevent repeated or unnecessary work. Once the bounds are added to the field of a struct, any checked code making use of that struct will then correctly flag unchecked variables that interact with it. As these issues are resolved, adding bounds-safe interfaces to the functions and their callers should be straightforward.
 
 ## Use bounds-safe interfaces rather than explicit conversions when working with externally linked functions
-For functions that are static, if all callers in that translation unit work in a checked scope, then it might be possible to explicitly convert these functions to using checkedc types only. Otherwise, bounds safe-interface annotations on the function's parameters and return value allow interoperability with both externall callers and the bounds-checking analysis.
+For functions that are static, if all callers in that translation unit work in a checked scope, then it might be possible to explicitly convert these functions to using checkedc types only. Otherwise, bounds safe-interface annotations on the function's parameters and return value allow interoperability with both external callers and the bounds-checking analysis.
 
 ## Use a pragma to enforce checked compilation for entire file.
 CheckedC supports a `#pragma` for setting an entire scope to be checked. This will surface a number of errors and warnings that may not have been previously visible.   You can use
@@ -20,6 +20,17 @@ CheckedC supports a `#pragma` for setting an entire scope to be checked. This wi
 #pragma CHECKED_SCOPE ON
 ```
 at the top of your file, after including headers.
+
+## Use temporary variables for string lengths, bounds-checked pointer arithmetic in function arguments
+Code parsing strings might have function calls of the form 
+```
+function_call(a_string, strlen(a_string))
+```
+where `a_string` has type `_Nt_array_ptr<char>` and therefore expected length of 0 but `function_call` expects a string parameter whose bounds match the length parameter. 
+```
+function_call(a_string + prefix_len + 1, strlen(a_string) - (prefix_len+1))
+```
+is a closely related pattern. Both of these will require a `Dynamic_bounds_cast` to reset the bounds on the first argument to `function_call`, and that requires, as the compiler may hint, that any length calculation is done first and then cached in a temporary variable. Additionally for code readability purposes it is often easier to make a temporary variable for the first argument as well, with the appropriate bounds defined via `Dynamic_bounds_cast` in the definition of the temporary variable.
 
 ## Places where unchecked blocks might be necessary
 Although we seek to convert as much code as possible, some code will require features that cannot be bounds-checked. Surrounding these snippets in `unchecked { ... }` hints to the compiler that errors in these blocks can be ignored and hints to future maintainers of this code that these spots are ones to examine carefully whenever anything goes wrong. `unchecked` blocks work like any other compiler block in terms of scoping local variables. Successfully quieting the compiler warnings in an `unchecked {...}` block might require the introduction of temporary unchecked local variables to which checked variables are casted before their use.
