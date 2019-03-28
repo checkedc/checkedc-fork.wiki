@@ -48,3 +48,7 @@ Macros often hide pointer dereferencing in away that does not support the introd
 In many cases, double pointers will be easily converted to appropriate checked pointers. E.g. a list of pointers to objects of type Foo might be `array_ptr<ptr<Foo>>` and the list can be given bounds just like a single pointer; a list of names might be `array_ptr<nt_array_ptr<char>>` and the length of the list is known but the individual names can be arbitrary lengths.
 
 However, there may also be cases where e.g. `char **` is actually a pointer to a list, where the the list is a checked type with known bounds. CheckedC does not currently support bounds on the inner type of a double pointer. Code requiring this may need to be left in an `unchecked` block. This limitation also means that taking the address of a bounded checked object is not currently supported e.g. `nt_array_ptr<char> str ....; op(&str);`.
+
+## Strings That Need Lengths Assigned
+`nt_array_ptr<char>` types usually have bounds of `count(0)`. Sometimes a function that requires a string and a length will expect bounds with respect to that length, and a variable must be converted. Right now this must be done with an `assume_bounds_cast<nt_array_ptr<char>>(str, count(str_len))` in an unchecked block.
+
