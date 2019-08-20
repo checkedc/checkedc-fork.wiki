@@ -55,16 +55,20 @@ listSet.add = add;
 listSet.rem = rem;
 ```
 
-3) Invoke a _pack_ syntactic form that _hides_ the type of the witness, giving the now-packed witness an existential type.
+3) Invoke a _pack_ builtin function that _hides_ the type of the witness, giving the now-packed witness an existential type.
 ```C
-pack _Exists<struct IntSet<_> > set = listSet;
+_Exists(T, struct IntSet<T>) set = pack(listSet, _Exists(T, struct IntSet<T>), struct List *);
 ```
 
-Notice that the inner type of `set` is `IntSet<_>` and not `IntSet<struct List *>` like listSet.
-In this case, we say the type argument to `IntSet` is _abstract_.
-This is the core feature of existential types: keeping the representation type hidden.
+The invocation `pack(listSet, _Exists(T, struct IntSet<T>), struct List *)` of `pack` can be read as
+"pack `listSet` as an `_Exists(T, struct IntSet<T>)` by checking that `listSet` has type `struct IntSet<T>`, where `T` is replaced by `struct List *`".
 
-Pack is a language-builtin, not a true function, so its implementation requires compiler support.
+In general, to typecheck an invocation `call(expr, exist_type, subst_type)` we:
+  1. Compute the type `ExprType` of `expr`.
+  2. Verify that `exist_type` is an existential type `_Exists(T, InnerType)`.
+  3. Check that `ExprType` is equal to `InnerType [subst_type/T]`, that is, the type of the 
+     expr should match the inner type, modulo the substitution `subst_type` replaces all bound instances of `T`
+    in `InnerType`.
 
 ### Using Existentials (`unpack`)
 Once we have a value of type `_Exists<IntSet<_> >`, how do we use it?
