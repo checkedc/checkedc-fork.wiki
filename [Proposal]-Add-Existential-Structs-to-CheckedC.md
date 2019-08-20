@@ -190,4 +190,16 @@ T *rep = intSet.rep; // T is available until the end of the current scope
 
 TODO
 
+## Extension: Multi-Argument Existentials
 
+We discussed syntax for supporting existentials with multiple arguments.
+These will not be included in the feature prototype, but we do think they'll be useful because 
+there are likely to be `structs` with multiple fields that need to be made private.
+
+```C
+_Exists(T, U, V, struct Foo<T, U, V>) foo;
+
+_Pack(fooImpl, Exists(T, U, V, struct Foo<T, U, V>), (int, char, int)); // fooImpl should have type 'struct FOo<int, char, int>'
+
+_Unpack (T, U, V) struct Foo<T, U, V> fooAbs = foo; // foo should have type _Exists(O, P, Q, struct Foo<O, P, Q>)
+```
