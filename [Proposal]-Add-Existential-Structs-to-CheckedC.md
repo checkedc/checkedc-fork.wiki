@@ -67,8 +67,12 @@ In general, to typecheck an invocation `call(expr, exist_type, subst_type)` we:
   1. Compute the type `ExprType` of `expr`.
   2. Verify that `exist_type` is an existential type `_Exists(T, InnerType)`.
   3. Check that `ExprType` is equal to `InnerType [subst_type/T]`, that is, the type of the 
-     expr should match the inner type, modulo the substitution `subst_type` replaces all bound instances of `T`
-    in `InnerType`.
+     `expr` should match the inner type, modulo the substitution "`subst_type` replaces all bound instances of `T`
+    in `InnerType`".
+
+For now, the call to pack will require re-stating the type of the existential, and being explicit about the type
+being substituted during the `pack` operation. If needed, we will implement some form of type inference to
+reduce the typing burden on users.
 
 ### Using Existentials (`unpack`)
 Once we have a value of type `_Exists<IntSet<_> >`, how do we use it?
@@ -151,7 +155,7 @@ _For_any(A, B, C) _Exists<struct Fn<_, A, C> > compose(_Exists<struct Fn<_, A, B
   // Assertion failed: getOperand(0)->getType() == cast<PointerType>(getOperand(1)->getType())->getElementType() && "Ptr
   // must be a pointer to Val type!", file C:\cygwin64\home\t-abniet\src\llvm\lib\IR\Instructions.cpp, line 1210
 
-  pack _Exists<struct Fn<_, A, C>> res = composeFn;
+  _Exists(T, struct Fn<T, A, C>) res = pack(composeFn, _Exists(T, struct Fn<T, A, C>), struct ComposeEnv<E1, E2, A, B, C>);
   return res;
 }
 ```
@@ -169,28 +173,4 @@ T *rep = intSet.rep; // T is available until the end of the current scope
 ```C
 pack _Exists<struct IntSet<_>> set2 = intSet; // the type of `set2` is `_Exists<struct IntSet<_>>`
 ```
-
-## Types of `pack` and `unpack`
-The types of `pack` and `unpack` cannot be written down with CheckedC types (it'd require higher-kinded types), but we can explain informally what they are.
-
-`pack` and `unpack` both operate on values of generic types. Given a generic `C<T_1, ..., T_n>` with `n` type arguments, fully-instantiated values of the type `C` can be packed and unpacked up to `n` times.
-
-Below we use `E` as an abbreviation for `_Exists`. Here are some `pack` examples showing the argument and return types:
-  * `pack(IntSet<struct List *>) = E<IntSet<_>>`
-  * `pack(IntSet<int>) = E<IntSet<_>>` notice how both the list-based and bitset-based representations are mapped to the same existential
-  * `pack(E<IntSet<_>>) // error: need at least one non-abstract type argument to create existential`
-  * `pack(C<A_1, ..., A_n>) = E<C<_, ..., A_n>>`
-  * `pack(E<C<_, A_2, ..., A_n>>) = E<E<C<_, _, ..., A_n>>>`
-  * `pack(E<E<...E<C<_1, ..., _{n - 1}, A_n>>...>>) = E<...E<C<_1, ..., _n>>...>` (`pack` iterated `n` times)
-
-That is, `pack` takes a generic type that has been packed 0 or more times _and_ has at least one non-abstract type argument, and returns the same generic type wrapped by the `_Exists<>` constructor one extra time _and_ turns the leftmost non-abstract type argument into an abstract type argument.
-
-Now for `unpack`:
-  * `unpack(E<IntSet<_>>) = IntSet<T>` (`T` is fresh)
-  * `unpack(E<E<C<_, _>>>) = E<C<T, _>>` (`T` is fresh)
-  * `unpack(E<C<int, _>>) = C<int, U>` (`U` is fresh)
-  * `unpack(IntSet<int>) // error: only existentials can be unwrapped`
-  * `unpack(E<IntSet<int>>) // error: need at least one abstract type argument to unpack`
-
-`unpack` takes an existential type that containing within it a generic with at least one abstract type argument, and returns the same time where the outermost `_Exists<>` has been removed _and_ the leftmost abstract type argument is replaced by a fresh type variable.
 
