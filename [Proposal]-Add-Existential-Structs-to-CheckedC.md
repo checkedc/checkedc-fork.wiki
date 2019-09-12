@@ -186,7 +186,7 @@ unpack (T, struct IntSet<T>) intSet = set; // the type of `intSet` is `IntSet<T>
 T *rep = intSet.rep; // T is available until the end of the current scope
 ```
 
-## Example 3: Closures
+## Example 3: Callbacks
 
 TODO
 
