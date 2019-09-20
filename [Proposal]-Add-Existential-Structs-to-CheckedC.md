@@ -77,6 +77,7 @@ being substituted during the `pack` operation. If needed, we will implement some
 reduce the typing burden on users.
 
 ### Using Existentials (`_Unpack`)
+**This doesn't work in the current implementation because of a couple of bugs. See https://github.com/microsoft/checkedc-clang/issues/661 for status**
 Once we have a value of type `_Exists(T, IntSet<T>)`, how do we use it?
 
 First, note that we _cannot_ access any of `set`'s fields directly:
