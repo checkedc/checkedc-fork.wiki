@@ -10,7 +10,7 @@ This design doc describes a proposal to add existential types to CheckedC (speci
 
 We start by showing an example of how existential structs can be used to keep implementation details hidden from the user of an ADT. Specifically, we implement a set of ints where the representation type remains abstract.
 
-### Creating Existentials (`pack`)
+### Creating Existentials (`_Pack`)
 Creating an existential struct is a three-step process.
 
 1) Define a corresponding generic struct.
@@ -59,7 +59,7 @@ listSet.rem = rem;
 
 3) Invoke a _pack_ builtin function that _hides_ the type of the witness, giving the now-packed witness an existential type.
 ```C
-_Exists(T, struct IntSet<T>) set = pack(listSet, _Exists(T, struct IntSet<T>), struct List *);
+_Exists(T, struct IntSet<T>) set = _Pack(listSet, _Exists(T, struct IntSet<T>), struct List *);
 ```
 
 The invocation `pack(listSet, _Exists(T, struct IntSet<T>), struct List *)` of `pack` can be read as
@@ -76,8 +76,8 @@ For now, the call to pack will require re-stating the type of the existential, a
 being substituted during the `pack` operation. If needed, we will implement some form of type inference to
 reduce the typing burden on users.
 
-### Using Existentials (`unpack`)
-Once we have a value of type `_Exists<IntSet<_> >`, how do we use it?
+### Using Existentials (`_Unpack`)
+Once we have a value of type `_Exists(T, IntSet<T>)`, how do we use it?
 
 First, note that we _cannot_ access any of `set`'s fields directly:
 ```C
@@ -88,13 +88,13 @@ set.add(set.rep, 42); // error: 'elems' is an existential struct, so you need to
 We can still copy `set`, pass it to functions, etc. (we just can't look "inside" of it):
 ```C
 _Exists<struct IntSet<_> > set2 = set; // allowed
-void setOp(_Exists<struct IntSet<_> > setArg) {}
+void setOp(_Exists(T, struct IntSet<T>) setArg) {}
 setOp(set); // allowed
 ```
 To access the set's fields, we first need to _unpack_ it.
 
 ```C
-unpack (T, IntSet<T>) intSet = set;
+_Unpack (T) struct IntSet<T> intSet = set;
 T rep2; // error: `T` is an incomplete type
 T *rep = intSet.rep;
 (*rep)->head; // error: `T` has no field `head` (even though the underlying type `struct List *` does)
@@ -107,15 +107,15 @@ int found2 = intSet.find(intSet.rep, 42); // found2 == 0
 In the snippet above, `T` is a user-written type variable whose scope starts after the `unpack` and extends until the end of the current scope:
 ```C
 {
-  unpack (T, IntSet<T>) set1 = set;
+  _Unpack (T) struct IntSet<T> set1 = set;
   T *rep = intSet.rep; // allowed since T is in scope
 }
 T *rep; // error: T is not in scope 
 ```
 Multiple `unpacks` produce incompatible types:
 ```C
-unpack (T, IntSet<T>) intSet = set;
-unpack (U, IntSet<U>) intSet2 = set;
+unpack (T) struct IntSet<T> intSet = set;
+unpack (U) struct IntSet<U> intSet2 = set;
 intSet.add(intSet.rep, 42); // allowed: types are consistent
 intSet.add(intSet2.rep, 42); // error: expected argument of type `T *` but got `U *`
 ```
@@ -144,8 +144,8 @@ _For_any(Env1, Env2, A, B, C) C* composeEval(struct ComposeEnv<Env1, Env2, A, B,
 }
 
 _For_any(A, B, C) _Exists<struct Fn<_, A, C> > compose(_Exists<struct Fn<_, A, B> > f1, _Exists<struct Fn<_, B, C> > f2) {
-  unpack (E1, struct Fn<E1, A, B>) unpackF1 = f1;
-  unpack (E2, struct Fn<E2, B, C>) unpackF2 = f2;
+  _Unpack (E1) struct Fn<E1, A, B> unpackF1 = f1;
+  _Unpack (E2) struct Fn<E2, B, C> unpackF2 = f2;
 
   struct ComposeEnv<E1, E2, A, B, C> composeEnv;
   composeEnv.fn1 = unpackF1;
@@ -157,7 +157,7 @@ _For_any(A, B, C) _Exists<struct Fn<_, A, C> > compose(_Exists<struct Fn<_, A, B
   // Assertion failed: getOperand(0)->getType() == cast<PointerType>(getOperand(1)->getType())->getElementType() && "Ptr
   // must be a pointer to Val type!", file C:\cygwin64\home\t-abniet\src\llvm\lib\IR\Instructions.cpp, line 1210
 
-  _Exists(T, struct Fn<T, A, C>) res = pack(composeFn, _Exists(T, struct Fn<T, A, C>), struct ComposeEnv<E1, E2, A, B, C>);
+  _Exists(T, struct Fn<T, A, C>) res = _Pack(composeFn, _Exists(T, struct Fn<T, A, C>), struct ComposeEnv<E1, E2, A, B, C>);
   return res;
 }
 ```
@@ -176,7 +176,7 @@ We could also just call `pack` without assigning its result: e.g. when returning
 ```C
 _Exists(T, struct IntSet<T>) getSet() {
   ...
-  return pack(listSet, _Exists(T, struct IntSet<T>), struct Foo);
+  return _Pack(listSet, _Exists(T, struct IntSet<T>), struct Foo);
 }
 ```
 
@@ -184,7 +184,7 @@ _Exists(T, struct IntSet<T>) getSet() {
      unpack is a new type of declarator, not a function.
 
 ```C
-unpack (T, struct IntSet<T>) intSet = set; // the type of `intSet` is `IntSet<T>`
+_Unpack (T) struct IntSet<T>) intSet = set; // the type of `intSet` is `IntSet<T>`
 T *rep = intSet.rep; // T is available until the end of the current scope
 ```
 
