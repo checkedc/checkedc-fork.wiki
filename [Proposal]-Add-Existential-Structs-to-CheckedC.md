@@ -190,7 +190,7 @@ T *rep = intSet.rep; // T is available until the end of the current scope
 
 ## Example 3: Callbacks
 
-TODO
+See https://github.com/microsoft/checkedc/blob/master/tests/exist_types_runtest/callbacks.c
 
 ## Extension: Multi-Argument Existentials
 
