@@ -1,3 +1,5 @@
+**Update: a prototype of this has been implemented and merged as of https://github.com/microsoft/checkedc-clang/pull/683**
+
 Acknowledgements: Michael Hicks suggested the initial design of existential structs, on which this proposal is based.
 
 ***
