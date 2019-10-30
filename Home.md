@@ -27,7 +27,8 @@ and checking casts.
 
 You can now [download](https://github.com/Microsoft/checkedc-clang/releases) a compiler for Checked C.
 If you are running Linux or UNIX, you can
-[build](https://github.com/Microsoft/checkedc-clang/blob/master/docs/checkedc/Setup-and-Build.md) your own copy of the compiler.
+[build](https://github.com/microsoft/checkedc-clang/blob/master/clang/docs/checkedc/Setup-and-Build.md)
+your own copy of the compiler.
 The implementation is not complete, but it is far enough along that you can try out Checked C
 [now](https://github.com/Microsoft/checkedc-clang/releases).
 
@@ -60,6 +61,3 @@ giving us feedback is helpful.  There are other ways to [contribute](https://git
 People from Microsoft, the University of Maryland, the University of Washington, and Samsung have
 been participating in the project.   Some folks are [experimenting](https://github.com/beduino-project/RIOT-POLICE)
 with using Checked C in the [RIOT operating system](http://www.riot-os.org/).
-
-
-
