@@ -100,8 +100,27 @@ The type variable is named, just like any other variable can be named. A program
 may then build in an instance of generic structure for a specific type.  For example,
 a programmer could define a structure this a generic structure `PtrList` for a list
 of pointers.  A programmer could then have a list of pointers to integers, by writing
-`PtrList<int>'.
+`PtrList<int>`.
+
 # Existential (abstract) structures
+
+Sometimes programmers want to pair data with functions that operate on that data.
+A programmer may be implementing a list of callbacks, where each callback has some data
+to be passed to it when it is called.  A programmer implementing a library may wish to hide
+some implementation details of the library, so that they can change the details later.  In C,
+this information hiding is implemented by converting pointers to and from `void *`.  This can
+be dangerous because type confusion can occur at the points of these casts.
+
+Checked C provides existential structures to provide information hiding in a type-safe way. 
+A programmer can say that there exists a structure containing two  members, one which is a `Ptr<T>`
+and the other that is a function taking a `Ptr<T>` argument.  A programmer can say there exists
+some type `T` used by the structure. The details of `T` are otherwise hidden (or abstracted).
+The operations for instances of structures with an existential type are limited. A programmer can use the
+members  of an instance with each other, for example, call the function member with the data member
+as an argument.  It would be incorrect to use members from a different instance because the
+underlying types may differ.  Programmers can also copy an instance of the structure or
+create an instance with each other.  Type checking enforces that the members are used safely
+with each other.
 
 # More information 
 
@@ -115,7 +134,7 @@ see the PDF of the
 - [Bounds-safe interfaces](https://github.com/Microsoft/checkedc/wiki/Bounds-safe-interfaces)
 - [Checked scopes](https://github.com/Microsoft/checkedc/wiki/Checked-scopes)
 - [Generic functions](https://github.com/Microsoft/checkedc/wiki/Generic-functions)
-- Generic structures(to be filled in)
+- Generic structures (to be filled in)
 - [Existential structs](https://github.com/microsoft/checkedc/wiki/Existential-Structs)
 
 # Examples
