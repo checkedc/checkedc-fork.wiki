@@ -1,10 +1,10 @@
-**Update: a prototype of this has been implemented and merged as of https://github.com/microsoft/checkedc-clang/pull/683**
+**Update: this has been implemented and merged as of https://github.com/microsoft/checkedc-clang/pull/683**
 
 Acknowledgements: Michael Hicks suggested the initial design of existential structs, on which this proposal is based.
 
 ***
 
-This design doc describes a proposal to add existential types to CheckedC (specifically, existentially-quantified structs). The goal of existential structs is to make certain idioms (e.g. callbacks) that currently require unsafe `void *` casts in C, safe in CheckedC.
+This design document describes existential types in CheckedC (specifically, existentially-quantified structs). The goal of existential structs is to make certain idioms (e.g. callbacks) that currently require unsafe `void *` casts in C, safe in CheckedC.
 
 ## Example 1: Abstract Sets
 
@@ -193,9 +193,9 @@ T *rep = intSet.rep; // T is available until the end of the current scope
 
 See https://github.com/microsoft/checkedc/blob/master/tests/exist_types_runtest/callbacks.c
 
-## Extension: Multi-Argument Existentials
+## Possible Extension: Multi-Argument Existentials
 
-We discussed syntax for supporting existentials with multiple arguments.
+We have discussed syntax for supporting existentials with multiple arguments.
 These will not be included in the feature prototype, but we do think they'll be useful because 
 there are likely to be `structs` with multiple fields that need to be made private.
 
