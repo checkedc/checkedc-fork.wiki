@@ -87,6 +87,22 @@ opt-in to using the generic function type at a call by supplying additional
 type information.  In checked scopes, the generic function type must
 be used and programmers must supply additional type information.
 
+# Generic structures
+
+Programmer sometimes use void pointer types in C to build generic data structures 
+such as lists, hash tables, or trees.  A programmer may cast a pointer type to and from a 
+void pointer.  This introduces the possibility of type confusion errors because there is
+no guarantee that a void pointer will be cast back to its original type.
+
+To avoid these type confusion problems, Checked C supports generic structure types.
+A programmer defines a structure, introducing type variable to used in place of void.
+The type variable is named, just like any other variable can be named. A programmer
+may then build in an instance of generic structure for a specific type.  For example,
+a programmer could define a structure this a generic structure `PtrList` for a list
+of pointers.  A programmer could then have a list of pointers to integers, by writing
+`PtrList<int>'.
+# Existential (abstract) structures
+
 # More information 
 
 These pages describe more about the extension.  For a comprehensive description,
@@ -99,6 +115,8 @@ see the PDF of the
 - [Bounds-safe interfaces](https://github.com/Microsoft/checkedc/wiki/Bounds-safe-interfaces)
 - [Checked scopes](https://github.com/Microsoft/checkedc/wiki/Checked-scopes)
 - [Generic functions](https://github.com/Microsoft/checkedc/wiki/Generic-functions)
+- Generic structures(to be filled in)
+- [Existential structs](https://github.com/microsoft/checkedc/wiki/Existential-Structs)
 
 # Examples
 
