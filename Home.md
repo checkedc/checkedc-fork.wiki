@@ -48,6 +48,7 @@ benchmarks.
 - To see some real-world C code that has been converted to Checked C, see
   - The Checked C [fork](https://github.com/Microsoft/checkedc-parson) of the  [parson](https://github.com/kgabis/parson/) JSon parser.
   - The Checked C [branch](https://github.com/Microsoft/RIoT/tree/checkedc-translation) of the Microsoft Research Robust    Internet of Things (RIoT) [project](https://github.com/Microsoft/RIoT).  In this branch, the cryptography code has been converted to use Checked C.
+  - We are also working on converting [Vsftpd](https://github.com/plum-umd/checkedc-eval-vsftpd) (re-port branch) and [Lua](https://github.com/Isweet/checkedc-lua) (checkedc-port branch) to use Checked C.
 
  
 
