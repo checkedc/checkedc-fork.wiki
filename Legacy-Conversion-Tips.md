@@ -54,9 +54,7 @@ However, there may also be cases where e.g. `char **` is actually a pointer to a
 
 ## Updating Variables in a Bounds Expression
 
-Updating a variable that appears in a bounds expression can be tricky in Checked C. Here are some tips for converting the two most common code patterns.
-
-### Increment/decrement an array_ptr
+Updating a variable that appears in a bounds expression can be tricky in Checked C. Typically when there is a compiler warning or error that is caused by writing to a variable used in some declared bounds, we can make a copy of the original variable and modify the copy instead.
 
 Consider the code
 ```
