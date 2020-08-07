@@ -50,5 +50,43 @@ In many cases, double pointers will be easily converted to appropriate checked p
 However, there may also be cases where e.g. `char **` is actually a pointer to a list, where the the list is a checked type with known bounds. CheckedC does not currently support bounds on the inner type of a double pointer. Code requiring this may need to be left in an `unchecked` block. This limitation also means that taking the address of a bounded checked object is not currently supported e.g. `nt_array_ptr<char> str ....; op(&str);`.
 
 ## Strings That Need Lengths Assigned
-`nt_array_ptr<char>` types usually have bounds of `count(0)`. Sometimes a function that requires a string and a length will expect bounds with respect to that length, and a variable must be converted. Right now this must be done with an `assume_bounds_cast<nt_array_ptr<char>>(str, count(str_len))` in an unchecked block.
+`nt_array_ptr<char>` types usually have bounds of `count(0)`. Sometimes a function that requires a string and a length will expect bounds with respect to that length, and a variable must be converted. Right now this must be done with an `assume_bounds_cast<nt_array_ptr<char>>(str, count(str_len))` in an unchecked block. (Note: using `dynamic_bounds_cast` in this case will trigger a runtime check failure.)
 
+## Updating Variables in a Bounds Expression
+
+Updating a variable that appears in a bounds expression can be tricky in Checked C. Here are some tips for converting the two most common code patterns.
+
+### Increment/decrement an array_ptr
+
+Consider the code
+```
+void f() {
+  int a[] = {1, 2, 3};
+  int len = 3;
+  array_ptr<int> p : count(len) = a;
+  while (len >= 0) {
+    *p = 0;
+    len--;
+  }
+}
+```
+
+The compiler issues an error on this code:
+```
+error: inferred bounds for 'p' are unknown after decrement
+    len--;
+```
+
+To avoid this error, we can introduce a temporary for `len` so that the original `len` does not get modified in the loop. For example,
+```
+void f() {
+  int a[] = {1, 2, 3};
+  int len = 3;
+  array_ptr<int> p : count(len) = a;
+  int n = len
+  while (n >= 0) {
+    *p = 0;
+    n--;
+  }
+}
+```
