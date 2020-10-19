@@ -12,13 +12,13 @@ By default, the SDK is installed at `/opt/azurespheresdk`. We will refer to this
 ```
 export ARM_GNU_PATH=<some/path/gcc-arm-none-eabi>
 mkdir $ARM_GNU_PATH && cd $ARM_GNU_PATH
-wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/9-2019q4/gcc-arm-none-eabi-9-2019-q4-major-x86_64-linux.tar.bz2?
+wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/9-2019q4/gcc-arm-none-eabi-9-2019-q4-major-x86_64-linux.tar.bz2
 tar -xvf gcc-arm-none-eabi-9-2019-q4-major-x86_64-linux.tar.bz2* -C $ARM_GNU_PATH --strip 1
 ```
 
 **Clone the Azure Sphere Samples**
 ```
-Navigate to https://dev.azure.com/msazuresphere/4x4/_git/AppSamples
+Navigate to [https://dev.azure.com/msazuresphere/4x4/_git/AppSamples](https://dev.azure.com/msazuresphere/4x4/_git/AppSamples?path=%2F&version=GBcheckedc&_a=contents)
 Click on the "Clone" button on the right hand side and click "Generate Git Credentials"
 git clone https://msazuresphere@dev.azure.com/msazuresphere/4x4/_git/AppSamples
 cd AppSamples
