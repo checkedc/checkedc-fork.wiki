@@ -52,3 +52,5 @@ cd AppSamples/LocalSamples
 ./build_samples.sh --sample-path=HelloWorld/HelloWorld_HighLevelApp --build-with-clang
 ```
 This will generate the build dir under `HelloWorld/HelloWorld_HighLevelApp/build_clang`.
+
+You can run `./build_samples.sh --help` for more options.
