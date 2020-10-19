@@ -6,6 +6,7 @@ Some of the samples have two subdirs:
 
 **Setup the Azure Sphere SDK**
 Follow the "Install the evaluation SDK" for Linux steps mentioned [here](https://docs.microsoft.com/en-us/azure-sphere/product-overview/2010-retail-evaluation?tabs=linux&pivots=cli) to setup the Azure Sphere SDK.
+By default, the SDK is installed at `/opt/azurespheresdk`. We will refer to this location as `SDK_TOP` in this wiki.
 
 **Setup the baremetal ARM toolchain**
 ```
@@ -29,6 +30,13 @@ git checkout checkedc
 cd AppSamples/LocalSamples
 sudo ./setup_samples_for_clang.sh $ARM_GNU_PATH
 ```
+The above script will do the following:
+1. It seems that Clang does not know how to invoke a baremetal (arm-none-eabi) linker. So it ends up invoking `ld.lld` which does not exist in a baremetal toolchain. So we need to create a symlink:
+`ln -s $ARM_GNU_PATH/bin/arm-none-eabi-ld $ARM_GNU_PATH/bin/ld.lld`
+
+2. We create the following two CMake files which set the correct target flags for Clang:
+`$SDK_TOP/CMakeFiles/AzureSphereToolchain_clang.cmake` which is a copy of `$SDK_TOP/CMakeFiles/AzureSphereToolchain.cmake`
+`$SDK_TOP/CMakeFiles/AzureSphereRTCoreToolchain_clang.cmake` which is a copy of `$SDK_TOP/CMakeFiles/AzureSphereRTCoreToolchain.cmake`.
 
 **Build the samples with the default (GCC) compiler**
 ```
