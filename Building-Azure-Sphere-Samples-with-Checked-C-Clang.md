@@ -35,8 +35,8 @@ The above script will do the following:
 `ln -s $ARM_GNU_PATH/bin/arm-none-eabi-ld $ARM_GNU_PATH/bin/ld.lld`
 
 2. We create the following two CMake files which set the correct target flags for Clang:
-`$SDK_TOP/CMakeFiles/AzureSphereToolchain_clang.cmake` which is a copy of `$SDK_TOP/CMakeFiles/AzureSphereToolchain.cmake`
-`$SDK_TOP/CMakeFiles/AzureSphereRTCoreToolchain_clang.cmake` which is a copy of `$SDK_TOP/CMakeFiles/AzureSphereRTCoreToolchain.cmake`.
+`$SDK_TOP/CMakeFiles/AzureSphereToolchain_clang.cmake`
+`$SDK_TOP/CMakeFiles/AzureSphereRTCoreToolchain_clang.cmake`
 
 **Build the samples with the default (GCC) compiler**
 ```
