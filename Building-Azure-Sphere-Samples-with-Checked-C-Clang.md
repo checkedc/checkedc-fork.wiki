@@ -18,7 +18,7 @@ tar -xvf gcc-arm-none-eabi-9-2019-q4-major-x86_64-linux.tar.bz2* -C $ARM_GNU_PAT
 
 **Clone the Azure Sphere Samples**
 ```
-Navigate to [https://dev.azure.com/msazuresphere/4x4/_git/AppSamples](https://dev.azure.com/msazuresphere/4x4/_git/AppSamples?path=%2F&version=GBcheckedc&_a=contents)
+Navigate to https://dev.azure.com/msazuresphere/4x4/_git/AppSamples
 Click on the "Clone" button on the right hand side and click "Generate Git Credentials"
 git clone https://msazuresphere@dev.azure.com/msazuresphere/4x4/_git/AppSamples
 cd AppSamples
