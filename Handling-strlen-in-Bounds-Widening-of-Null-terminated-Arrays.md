@@ -40,5 +40,6 @@ else {
   goto L1;
 }
 
-L1: // At this point we have two conflicting redeclared bounds for p: bounds(p, p + x) and bounds(p, p + y). So we reset the bounds here to the declared bounds and issue a warning.
+L1: // At this point we have two conflicting redeclared bounds for p: bounds(p, p + x) and bounds(p, p + y).
+    // So we reset the bounds here to the declared bounds and issue a warning.
 ```
