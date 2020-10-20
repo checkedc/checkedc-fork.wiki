@@ -10,7 +10,7 @@ if (*(p + x)) // Widen bounds by 1. New bounds = bounds(p, p + x + 1)
 ```
 
 **Design for handling `strlen` in bounds widening**
-We will support `strlen` in bounds widening only if all the following conditions are satisfied:
+We will support `strlen` in bounds widening if the following conditions are satisfied:
 1. The `_Nt_array_ptr` is zero-length. Meaning the declared bounds of an `_Nt_array_ptr p` are either `count(0)` or `bounds(p, p)`.
 2. We will only support calls to `strlen` whose return value is assigned to a variable, like `int x = strlen(p)`. This means we will not consider calls like `if (i < strlen(p))` in bounds widening.
 3. The user should redeclare the bounds of the `_Nt_array_ptr` using a `where` clause. For example,
@@ -41,6 +41,4 @@ else {
 }
 
 L1: // At this point we have two conflicting redeclared bounds for p: bounds(p, p + x) and bounds(p, p + y). So we reset the bounds here to the declared bounds and issue a warning.
-
-// At this point we have
 ```
