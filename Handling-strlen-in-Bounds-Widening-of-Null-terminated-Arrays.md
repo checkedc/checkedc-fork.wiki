@@ -1,4 +1,4 @@
-Currently, we have a [framework](https://github.com/microsoft/checkedc-clang/blob/master/clang/docs/checkedc/Bounds-Widening-for-Null-Terminated-Arrays.md) to widen bounds for null-terminated arrays pointers. If an `_Nt_array_ptr` is dereferenced at the current upper bound then we can widen its bounds by 1.
+Currently, we have a [framework](https://github.com/microsoft/checkedc-clang/blob/master/clang/docs/checkedc/Bounds-Widening-for-Null-Terminated-Arrays.md) to widen bounds for null-terminated arrays pointers. If an `_Nt_array_ptr` is dereferenced at the current upper bound then we can widen its bounds by 1. For example,
 ```
 _Nt_array_ptr<T> p : bounds(p, p) = "";
 if (*p) // Widen bounds by 1. New bounds = bounds(p, p + 1)
