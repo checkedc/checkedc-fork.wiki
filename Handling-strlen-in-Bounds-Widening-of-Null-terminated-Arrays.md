@@ -1,14 +1,14 @@
 Currently, we have a [framework](https://github.com/microsoft/checkedc-clang/blob/master/clang/docs/checkedc/Bounds-Widening-for-Null-Terminated-Arrays.md) to widen bounds for null-terminated arrays pointers. If an `_Nt_array_ptr` is dereferenced at the current upper bound then we can widen its bounds by 1. For example,
 ```
 _Nt_array_ptr<T> p : bounds(p, p) = "";
-if (*p) // Widen bounds by 1. New bounds = bounds(p, p + 1)
+if (*p) // Widen bounds by 1. New bounds for p: bounds(p, p + 1)
 ```
 Now, we want to support cases where the length of an `_Nt_array_ptr` is obtained using calls to `strlen`.
 ```
-int x = strlen(p); // New bounds = bounds(p, p + x)
+int x = strlen(p); // New bounds for p: bounds(p, p + x)
 if (*(p + x + 1)) // Error: Out-of-bounds memory access.
 ...
-if (*(p + x)) // Widen bounds by 1. New bounds = bounds(p, p + x + 1)
+if (*(p + x)) // Widen bounds by 1. New bounds for p: bounds(p, p + x + 1)
 ```
 
 **Design for handling `strlen` in bounds widening**
