@@ -8,6 +8,7 @@ Now, we want to support cases where the length of an `_Nt_array_ptr` is obtained
 int x = strlen(p); // New bounds for p : bounds(p, p + x)
 if (*(p + x + 1)) // Error: Out-of-bounds memory access.
 ...
+...
 if (*(p + x)) // Widen bounds by 1. New bounds for p : bounds(p, p + x + 1)
 ```
 
@@ -23,17 +24,20 @@ This means we will not consider calls like `if (i < strlen(p))` in bounds wideni
 `int x = strlen(p) where p : bounds(p, p + x)`.
 If a `strlen` call is not annotated with a `where` clause redeclaring the bounds then we will not consider that `strlen` in bounds widening.
 
-4. The bounds redeclared using a `strlen` with a `where` clause only remain valid inside the block where the redeclaration happens. For example,
+4. The bounds redeclared using `strlen` with a `where` clause only remain valid inside the block where the redeclaration happens. For example,
 ```
-_Nt_array_ptr<T> p : bounds(p, p);
-if (some condition)
-  int x = strlen(p) where p : bounds(p, p + x); // Bounds for p : bounds(p, p + x)
+_Nt_array_ptr<T> p : bounds(p, p); // Bounds for p : bounds(p, p)
+if (some condition) {
+  int x = strlen(p) where p : bounds(p, p + x); // New bounds for p : bounds(p, p + x)
+}
+
 // Outside the if condition we fallback to the declared bounds. Thus bounds for p : bounds(p, p)
 ```
 
 5. In a particular block, the bounds redeclared by the most recent `strlen` with a `where` clause will override all previous bounds redeclarations. For example,
 ```
 int x = strlen(p) where p : bounds(p, p + x); // Bounds for p : bounds(p, p + x)
+...
 ...
 int y = strlen(p) where p : bounds(p, p + y); // New bounds for p : bounds(p, p + y)
 ```
