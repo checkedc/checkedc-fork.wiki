@@ -1,21 +1,21 @@
 Currently, we have a [framework](https://github.com/microsoft/checkedc-clang/blob/master/clang/docs/checkedc/Bounds-Widening-for-Null-Terminated-Arrays.md) to widen bounds for null-terminated arrays pointers. If an `_Nt_array_ptr` is dereferenced at the current upper bound then we can widen its bounds by 1. For example,
 ```
 _Nt_array_ptr<T> p : bounds(p, p) = "";
-if (*p) // Widen bounds by 1. New bounds for p: bounds(p, p + 1)
+if (*p) // Widen bounds by 1. New bounds for p : bounds(p, p + 1)
 ```
 Now, we want to support cases where the length of an `_Nt_array_ptr` is obtained using calls to `strlen`.
 ```
-int x = strlen(p); // New bounds for p: bounds(p, p + x)
+int x = strlen(p); // New bounds for p : bounds(p, p + x)
 if (*(p + x + 1)) // Error: Out-of-bounds memory access.
 ...
-if (*(p + x)) // Widen bounds by 1. New bounds for p: bounds(p, p + x + 1)
+if (*(p + x)) // Widen bounds by 1. New bounds for p : bounds(p, p + x + 1)
 ```
 
 **Design for handling `strlen` in bounds widening**
 We will support `strlen` in bounds widening if the following conditions are satisfied:
 1. The `_Nt_array_ptr` is zero-length. Meaning the declared bounds of an `_Nt_array_ptr p` are either `count(0)` or `bounds(p, p)`.
 2. We will only support calls to `strlen` whose return value is assigned to a variable, like `int x = strlen(p)`. This means we will not consider calls like `if (i < strlen(p))` in bounds widening.
-3. The user should redeclare the bounds of the `_Nt_array_ptr` using a `where` clause. For example,
+3. When using `strlen` with an `_Nt_array_ptr` the user should redeclare the bounds of the `_Nt_array_ptr` using a `where` clause. For example,
 `int x = strlen(p) where p : bounds(p, p + x)`. If a `strlen` call is not annotated with a `where` clause redeclaring the bounds then we will not consider that `strlen` in bounds widening.
 4. The bounds redeclared using a `strlen` with a `where` clause only remain valid inside the block where the redeclaration happens. For example,
 ```
