@@ -15,16 +15,14 @@ if (*(p + x + 2)) // Error: Out-of-bounds memory access.
 **Design for handling `strlen` in bounds widening**
 We will support `strlen` in bounds widening if the following conditions are satisfied:
 
-1. The `_Nt_array_ptr` is zero-length. Meaning the declared bounds of an `_Nt_array_ptr p` are either `count(0)` or `bounds(p, p)`.
-
-2. We will only support calls to `strlen` whose return value is assigned to a variable, like `int x = strlen(p)`.
+1. We will only support calls to `strlen` whose return value is assigned to a variable, like `int x = strlen(p)`.
 This means we will not consider calls like `if (i < strlen(p))` in bounds widening.
 
-3. When using `strlen` with an `_Nt_array_ptr` the user should redeclare the bounds of the `_Nt_array_ptr` using a `where` clause. For example,
+2. When using `strlen` with an `_Nt_array_ptr` the user should redeclare the bounds of the `_Nt_array_ptr` using a `where` clause. For example,
 `int x = strlen(p) where p : bounds(p, p + x)`.
 If a `strlen` call is not annotated with a `where` clause redeclaring the bounds then we will not consider that `strlen` in bounds widening.
 
-4. The bounds redeclared using `strlen` with a `where` clause only remain valid inside the block where the redeclaration happens. For example,
+3. The bounds redeclared using `strlen` with a `where` clause only remain valid inside the block where the redeclaration happens. For example,
 ```
 _Nt_array_ptr<T> p : bounds(p, p); // Bounds for p : bounds(p, p)
 if (some condition) {
@@ -34,14 +32,14 @@ if (some condition) {
 // Outside the if condition we fallback to the declared bounds. Thus bounds for p : bounds(p, p)
 ```
 
-5. In a particular block, the bounds redeclared by the most recent `strlen` with a `where` clause will override all previous bounds redeclarations. For example,
+4. In a particular block, the bounds redeclared by the most recent `strlen` with a `where` clause will override all previous bounds redeclarations. For example,
 ```
 int x = strlen(p) where p : bounds(p, p + x); // Bounds for p : bounds(p, p + x)
 ...
 ...
 int y = strlen(p) where p : bounds(p, p + y); // New bounds for p : bounds(p, p + y)
 ```
-6. At join points if there are two conflicting/different redeclarations of bounds using `strlen` with `where` clause we will fallback to the declared bounds along with a warning. For example,
+5. At join points if there are two conflicting/different redeclarations of bounds using `strlen` with `where` clause we will fallback to the declared bounds along with a warning. For example,
 ```
 int x, y;
 if (some condition) {
