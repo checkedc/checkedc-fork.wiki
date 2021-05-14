@@ -278,13 +278,11 @@ p[5] = 'a';  // error - writing non-null value at upper bound.
 can be widened.  If control flow establishes that the value at the upper bound is non-null,
 the bounds can be widened by 1.
 ```
-int getlen(_Nt_array_ptr<char> p : count(0)) {
-  int len = 0;
-   _Nt_array_ptr<char> t : count(len) = p;
-  while (t[len]) {
-    len++;  // widens bounds of t by 1.
+_Nt_array_ptr<char> get_id_at(_Nt_array_ptr<char> str : count(i), unsigned i) : count(3) {
+  if (*(str + i) && *(str + i + 1) && *(str + i + 2)) {
+    return str + i;
   }
-  return len;
+  return NULL;
 }
 ```
 
