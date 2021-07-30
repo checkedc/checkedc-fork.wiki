@@ -65,7 +65,7 @@ _Exists(T, struct IntSet<T>) set = _Pack(listSet, _Exists(T, struct IntSet<T>), 
 The invocation `pack(listSet, _Exists(T, struct IntSet<T>), struct List *)` of `pack` can be read as
 "pack `listSet` as an `_Exists(T, struct IntSet<T>)` by checking that `listSet` has type `struct IntSet<T>`, where `T` is replaced by `struct List *`".
 
-In general, to typecheck an invocation `call(expr, exist_type, subst_type)` we:
+In general, to typecheck a pack operation `pack(expr, exist_type, subst_type)` we:
   1. Compute the type `ExprType` of `expr`.
   2. Verify that `exist_type` is an existential type `_Exists(T, InnerType)`.
   3. Check that `ExprType` is equal to `InnerType [subst_type/T]`, that is, the type of the 
