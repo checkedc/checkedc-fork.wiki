@@ -6,7 +6,11 @@ Acknowledgements: Michael Hicks suggested the initial design of existential stru
 
 This design document describes existential types in CheckedC (specifically, existentially-quantified structs). The goal of existential structs is to make certain idioms (e.g. callbacks) that currently require unsafe `void *` casts in C, safe in CheckedC.
 
-## Example 1: Abstract Sets
+## Example 1: Callbacks
+
+See https://github.com/microsoft/checkedc/blob/master/tests/exist_types_runtest/callbacks.c
+
+## Example 2: Abstract Sets
 
 We start by showing an example of how existential structs can be used to keep implementation details hidden from the user of an ADT. Specifically, we implement a set of ints where the representation type remains abstract.
 
@@ -121,7 +125,7 @@ intSet.add(intSet.rep, 42); // allowed: types are consistent
 intSet.add(intSet2.rep, 42); // error: expected argument of type `T *` but got `U *`
 ```
 
-## Example 2: Closures
+## Example 3: Closures
 
 Closures can be represented via a mixture of existential and generic structs.
 
@@ -189,9 +193,7 @@ _Unpack (T) struct IntSet<T>) intSet = set; // the type of `intSet` is `IntSet<T
 T *rep = intSet.rep; // T is available until the end of the current scope
 ```
 
-## Example 3: Callbacks
 
-See https://github.com/microsoft/checkedc/blob/master/tests/exist_types_runtest/callbacks.c
 
 ## Possible Extension: Multi-Argument Existentials
 
