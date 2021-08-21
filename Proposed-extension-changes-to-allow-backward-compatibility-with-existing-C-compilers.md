@@ -1,0 +1,86 @@
+# Motivation
+
+One of the benefits of C is that C compilers are available for almost all platforms. You can write portable C code that can run on almost anywhere.  This is important for open-source code bases.
+
+Because of this, some Checked C users want to compile their Checked C code with compilers that do not understand Checked C.  They will have the benefits of Checked C when using a compiler that understands the extension. Their code will run elsewhere but be less secure.
+
+We propose a set of changes to Checked C to allow the C preprocessor to be used to remove Checked C extensions. You would modify your C files to include a header file that results in Checked C annotations and changes being removed when the compiler does not support Checked C. In this design, we will name the header file `optcheckedc.h`. Another name would fine.
+
+# Types
+
+## Pointer types
+
+The Checked C extension has 3 new pointer types: `_Array_ptr`, `_Nt_array_ptr`, and
+`_Ptr`. It also adds checked array types.  The pointer types use syntax based on C++ templates 
+because is is easier to understand.
+```
+_Array_ptr<int> p = 0;
+```
+declares a pointer to an array of integers where accesses via the pointer are
+bounds checked.
+
+C has type qualifiers that change the meaning of a type: `_Atomic`', `const`, `volatile`,
+and `'restrict`.  This can be applied to a pointer type by following the `*` with 
+a list of qualifiers:
+```
+int *p const = ...
+```
+We propose adding 3 new qualifiers for pointer types:
+```
+_Array _Nt_array _Single
+```
+These provide an alternate way of declaring the new pointer types:
+```
+int *p _Array = ...
+```
+declares an array_ptr to an integer.  It is equivalent to
+```
+_Array_ptr<int> p = ...
+```
+The idea of using type qualifiers this way was first proposed by the 
+Deputy system from Berkeley (Jeremy Condit et al., Dependent Types for Low-Level Programming, ESOP '07)
+
+In the case where a C compiler does not support Checked C, the type qualifiers are
+`#defined` to an empty string:
+```
+#define _Array
+#define _Nt_array
+#define _Single
+```
+
+## Arrays
+
+It is easy to handle checked array types. They are marked by prefixing the dimension with he keyword `_Checked` example `int arr _Checked[5]`. 
+In the header file, when a ompiler does not support Checked C, we `#define` the keyword `_Checked` to the empty string:
+```
+#define _Checked
+```
+This also eliminates _Checked blocks.
+
+## Generic types
+
+For generic type application, we would introduce a macro for type applications that discards the type arguments when Checked C is supported.
+
+The syntax for generic function definition, generic struct definition, and existential types is to-be-decided.
+
+# Bounds annotations
+
+Checked C has bounds annotations that are added to declarations using `:` *bounds-exp*, where *bounds-exp*
+can be `count(e1)`, `bounds(e1, e2), `byte_count(e1)`, or `bounds(any)`.  The `:` lets the parser know
+that certain identifiers have a context-sensitive meaning, so that we do not have to use an underscore to prefix
+the name.
+
+To avoid the need for the `:`, we can introduce four new keywords: `_Any`, `_Bounds`, `_Byte_count`, and `_Count`.  These
+can be the names of bounds expressions.  We can then allow a declarator to be followed by a bounds expression, instead
+of requiring a `:`.
+
+When Checked C is not supported, we can introduce macros that discard the keywords:
+
+```
+#define _Any
+#define _Bounds(e1, e2)
+#define _Byte_count(e1)
+#define _Count(e1)
+```
+
+
