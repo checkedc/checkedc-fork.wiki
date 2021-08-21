@@ -55,13 +55,46 @@ In the header file, when a compiler does not support Checked C, we `#define` the
 ```
 #define _Checked
 ```
-This also eliminates _Checked blocks.
+This will also eliminate the `_Checked` keyword used for _Checked blocks.
 
 ## Generic types
 
-For generic type application, we would introduce a macro for type applications that discards the type arguments when Checked C is supported.
+For generic type applications, we will use a macro to wrap the type arguments.  It
+will discard and the type arguments when Checked C is not available:
+```
+#define _TyArg(...) 
+```
+and maps it to the Checked C syntax when Checked C is available
+```
+#define _TyArg(...) <__VA_ARGS__>
+```
+As an example,
+```
+malloc<int>(e)
+```
+becomes
+```
+malloc _TyArg(int) (e)
+```
 
-The syntax for generic function definition, generic struct definition, and existential types is to-be-decided.
+We propose a two-part approach for generic function definitions and generic struct definitions.
+These bind type variables that can appear in code. When Checked C is not available,
+`_For_any` can be a macro that discards its arguments:
+```
+#define _For_any(...) 
+```
+The programmer will conditionally typedef `void` to the type variable, so that the type variable
+is still defined and can be used in code. he `typedef` will not be hidden behind a macro 
+because `typedef` is a definition in C.
+```
+#ifndef CHECKED_C
+typedef void T
+#endif
+_For_any(T) f(T * _Ptr) { ...}
+```
+## Existential types
+
+This section is to be filled in.
 
 # Bounds annotations
 
@@ -110,16 +143,16 @@ _Assume_bounds_cast_M(T, e1, ...)
 When Checked C is supported, they would map to their corresponding syntax forms:
 ```
 #define _Dymamic_bounds_cast_M(T, e1, ... ) _Dynamic_bounds_cast<T>(e1, __VA_ARGS__)
-#define _Assume_bounds_cast(T, e1, ...) _Assume_bound_cast<T>(e1, __VA_ARGS__)
+#define _Assume_bounds_cast_M(T, e1, ...) _Assume_bound_cast<T>(e1, __VA_ARGS__)
 ```
 When it is not supported, they would become a C-style cast:
 ```
 #define _Dynamic_bounds_M(T, e1, ...) ((T) e1)
-#define _Assume_bounds_cast(T, e1, ...) ((T) e1)
+#define _Assume_bounds_cast_M(T, e1, ...) ((T) e1)
 ```
 # Where clauses
 
-For where clauses, we can allow optional parenthesis to surround the where clause:
+For where clauses, we can allow optional parentheses to surround the where clause:
 ```
 _Where (e1 _And _e2)
 ```
