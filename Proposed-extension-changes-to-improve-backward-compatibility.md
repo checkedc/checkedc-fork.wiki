@@ -83,15 +83,20 @@ These bind type variables that can appear in code. When Checked C is not availab
 ```
 #define _For_any(...) 
 ```
-The programmer will conditionally typedef `void` to the type variable, so that the type variable
-is still defined and can be used in code. he `typedef` will not be hidden behind a macro 
-because `typedef` is a definition in C.
+The programmer will conditionally typedef `void` for each type variable bound by the
+`_For_any`, so that they are still defined and can be used in code. 
 ```
-#ifndef CHECKED_C
+#ifndef __checkedc__
 typedef void T
 #endif
 _For_any(T) f(T * _Ptr) { ...}
 ```
+The `typedef` is not hidden behind a macro
+because `typedef` is a definition in C. There are limits on where definitions can be 
+introduced and using a macro at all locations where `_For_any` is allowed could
+produce syntactically incorrect programs.
+
+The same approaches can be used with `_Itype_for_any`
 ## Existential types
 
 This section is to be filled in.
