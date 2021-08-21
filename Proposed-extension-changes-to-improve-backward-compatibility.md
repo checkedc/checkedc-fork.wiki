@@ -19,8 +19,8 @@ _Array_ptr<int> p = 0;
 declares a pointer to an array of integers where accesses via the pointer are
 bounds checked.
 
-C has type qualifiers that change the meaning of a type: `_Atomic`', `const`, `volatile`,
-and `'restrict`.  This can be applied to a pointer type by following the `*` with 
+C has type qualifiers that change the meaning of a type: `_Atomic`, `const`, `volatile`,
+and `restrict`.  This can be applied to a pointer type by following the `*` with 
 a list of qualifiers:
 ```
 int *p const = ...
