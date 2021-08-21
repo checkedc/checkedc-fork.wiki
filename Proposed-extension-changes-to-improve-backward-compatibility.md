@@ -121,7 +121,7 @@ When Checked C is not supported, we can introduce macros that discard the keywor
 #define _Count(e1)
 ```
 
-We can introduce a new keyword `_IType` for itype annotations also.
+We can introduce a new keyword `_Itype` for itype annotations also.
 
 # Dynamic check expressions
 
