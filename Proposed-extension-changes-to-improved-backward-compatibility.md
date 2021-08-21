@@ -51,7 +51,7 @@ In the case where a C compiler does not support Checked C, the type qualifiers a
 ## Arrays
 
 It is easy to handle checked array types. They are marked by prefixing the dimension with he keyword `_Checked` example `int arr _Checked[5]`. 
-In the header file, when a ompiler does not support Checked C, we `#define` the keyword `_Checked` to the empty string:
+In the header file, when a compiler does not support Checked C, we `#define` the keyword `_Checked` to the empty string:
 ```
 #define _Checked
 ```
@@ -82,5 +82,32 @@ When Checked C is not supported, we can introduce macros that discard the keywor
 #define _Byte_count(e1)
 #define _Count(e1)
 ```
+
+We can introduce a new keyword `_IType` for itype annotations also.
+
+# Dynamic check expressions
+
+For dynamic check expressions, when a compiler does not support Checked C, we can have a macro that
+evaluates the argument but does nothing with it.
+```
+#define _Dynamic_check(e1) ((void)(e1))
+```
+An alternative is to make use of the `assert` macro:
+```
+#define _Dynamic_check(e1) ((e1) ? (void)0 : assert(0))
+```
+
+# Where clauses
+
+For where clauses, we can allow optional parenthesis to surround the where clause:
+```
+_Where (e1 _And _e2)
+```
+When a compiler does not support Checked C, we can have macro that discards the body
+of the where clause:
+```
+#define _Where(e) 
+```
+
 
 
