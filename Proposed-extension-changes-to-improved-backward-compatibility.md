@@ -1,6 +1,6 @@
 # Motivation
 
-One of the benefits of C is that C compilers are available for almost all platforms. You can write portable C code that can run on almost anywhere.  This is important for open-source code bases.
+One of the benefits of C is that C compilers are available for almost all platforms. You can write portable C code that can run almost anywhere.  This is important for open-source code bases.
 
 Because of this, some Checked C users want to compile their Checked C code with exisitng compilers that do not understand Checked C.  They will have the benefits of Checked C when using a compiler that understands the extension. Their code will run elsewhere but be less secure.
 
