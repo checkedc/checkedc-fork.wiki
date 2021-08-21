@@ -97,6 +97,26 @@ An alternative is to make use of the `assert` macro:
 #define _Dynamic_check(e1) ((e1) ? (void)0 : assert(0))
 ```
 
+# Bounds cast expressions
+
+`_Dynamic_bounds_cast` and `_Assume_bounds_cast` expressions have the form `op<T>(e, bounds-expression)`.
+The type argument is a problem a problem for non-Checked C compiler.  We can introduce macros that take 
+3 arguments. For now, we proposed just using an `_M` as a suffix to indicate that this is a macro.
+We are open to other suggestiongs.
+```
+_Dynamic_bounds_cast_M(T, e1, e2) 
+_Assume_bounds_cast__M(T, e1, e2)
+```
+When Checked C is supported, they would map to their corresponding syntax forms:
+```
+#define _Dymamic_bounds_cast_M(T, e1, e2) _Dynamic_bounds_cast<T>(e1, e2)
+#define _Assume_bounds_cast(T, e1, e2) _Assume_bound_cast<T>(e1, e2)
+
+When it is not supported, they would become a C-style cast:
+
+#define _Dynamic_bounds_M(T, e1, e2) ((T) e1)
+#define _Assume_bounds_cast(T, e1, e2) ((T) e1)
+
 # Where clauses
 
 For where clauses, we can allow optional parenthesis to surround the where clause:
