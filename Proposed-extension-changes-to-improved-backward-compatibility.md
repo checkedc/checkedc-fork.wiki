@@ -66,7 +66,7 @@ The syntax for generic function definition, generic struct definition, and exist
 # Bounds annotations
 
 Checked C has bounds annotations that are added to declarations using `:` *bounds-exp*, where *bounds-exp*
-can be `count(e1)`, `bounds(e1, e2), `byte_count(e1)`, or `bounds(any)`.  The `:` lets the parser know
+can be `count(e1)`, `bounds(e1, e2)`, `byte_count(e1)`, or `bounds(any)`.  The `:` lets the parser know
 that certain identifiers have a context-sensitive meaning, so that we do not have to use an underscore to prefix
 the name.
 
