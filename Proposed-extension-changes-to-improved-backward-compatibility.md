@@ -2,7 +2,7 @@
 
 One of the benefits of C is that C compilers are available for almost all platforms. You can write portable C code that can run on almost anywhere.  This is important for open-source code bases.
 
-Because of this, some Checked C users want to compile their Checked C code with compilers that do not understand Checked C.  They will have the benefits of Checked C when using a compiler that understands the extension. Their code will run elsewhere but be less secure.
+Because of this, some Checked C users want to compile their Checked C code with exisitng compilers that do not understand Checked C.  They will have the benefits of Checked C when using a compiler that understands the extension. Their code will run elsewhere but be less secure.
 
 We propose a set of changes to Checked C to allow the C preprocessor to be used to remove Checked C extensions. You would modify your C files to include a header file that results in Checked C annotations and changes being removed when the compiler does not support Checked C. In this design, we will name the header file `optcheckedc.h`. Another name would fine.
 
