@@ -132,11 +132,11 @@ New syntax:
 
 ## Existential types
 
-- To erase an existential type, we define a macro `#define Exists(T, typ)  typ`.
+- To erase an existential type, we define a macro `#define Exists(T, inner_type)  inner_type`.
   Note that we already have the macro `#define _TyArg (T)   `.
 - With the above definitions, the macro expansion of
    `Exists(T, struct cb_info _TyArg(T))` results in `struct cb_info`.
-- Next, we define a macro `#define _Pack(var, exists_typ, typ) var`
+- Next, we define a macro `#define _Pack(expr, exist_type, subst_type) expr`
 - With this definition, `_Pack(info, _Exists(A, struct cb_info _TyArg(A)), T)` expands to `info`.
 - We define `#define _Unpack(T) `.
 
@@ -144,8 +144,8 @@ In the example below we show how the existential types are removed when Checked 
 
 ```
 #define _TyArg(T)
-#define _Exists(T, typ) typ
-#define _Pack(var, exists_typ, typ) var
+#define _Exists(T, inner_type) inner_type
+#define _Pack(expr, exist_type, subst_type) expr
 #define _For_any(T)
 #define _Unpack(T)
 #define _TyVar(T) void
