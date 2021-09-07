@@ -83,38 +83,140 @@ These bind type variables that can appear in code. When Checked C is not availab
 ```
 #define _For_any(...) 
 ```
-The programmer will specify each type variable `T` bound by the
-`_For_any` as `_TyVar(T)`. When Checked C is not available, `_TyVar(T)` can be a macro that is defined as:
+The programmer specifies each type variable `T` bound by the
+`_For_any` construct as `_TyVar(T)`. When Checked C is not available, `_TyVar(T)` can be a macro that is defined as:
 ```
 #define _TyVar(T) void
 ```
-Therefore 
+As an example, when Checked C is not available,
 ```
-_For_any(T) f(T * _Ptr) { ... }
+_For_any(T) f(_TyVar(T) * _Single) { ... }
 ```
-will become
+becomes
 ```
 f(void *) { ... }
 ```
-when Checked C is not available. Two examples of generic function declarations with current and new syntax are given below:
+The same approaches can be used with `_Itype_for_any`.
+Two examples of generic function declarations with bounds-safe interfaces are given below with both the current and the new syntax:
+
 Example 1:
-CURRENT:
+
+Current syntax:
 ```
 _Itype_for_any(T) void *malloc(size_t size) : itype(_Array_ptr<T>) byte_count(size);
 ```
-NEW SYNTAX:
+New syntax:
 ```
-_IType_for_any(T) void *malloc(size_t size) _IType(_TyVar(T) * _Array) byte_count(size);
+_IType_for_any(T) void *malloc(size_t size) _IType(_TyVar(T) * _Array) _Byte_count(size);
 ```
 Example 2:
-CURRENT:
 
+Current syntax:
+``` 
+_Itype_for_any(T) void *bsearch(const void *key : itype(_Ptr<const T>),
+                                const void *base : itype(_Array_ptr<const T>) byte_count(nmemb * size),
+                                size_t nmemb, size_t size,
+                                int ((*compar)(const void *, const void *)) :
+                                  itype(_Ptr<int(_Ptr<const T>, _Ptr<const T>)>)
+                               ) : itype(_Ptr<T>);
+```
+New syntax:
+```
+ _IType_for_any(T) void *bsearch(const void *key _IType(_TyVar(T) * _Single const),
+                                 const void *base _IType(_TyVar(T) * _Array const) _Byte_count(nmemb * size),
+                                 size_t nmemb, size_t size,
+                                 int ((*compar)(const void *, const void *))
+                                   _IType(int (*)(_TyVar(T) * _Single const, _TyVar(T) * _Single const) _Single)
+                                ) _IType(_TyVar(T) * _Single);
+```
 
-
-The same approaches can be used with `_Itype_for_any`
 ## Existential types
 
-This section is to be filled in.
+- To erase an existential type, we define a macro `#define Exists(T, typ)  typ`.
+  Note that we already have the macro `#define _TyArg (T)   `.
+- With the above definitions, the macro expansion of
+   `Exists(T, struct cb_info _TyArg(T))` results in `struct cb_info`.
+- Next, we define a macro `#define _Pack(var, exists_typ, typ) var`
+- With this definition, `_Pack(info, _Exists(A, struct cb_info _TyArg(A)), T)` expands to `info`.
+- We define `#define _Unpack(T) `.
+
+In the example below we show how the existential types are removed when Checked C is not available, using the above macro definitions.
+
+```
+#define _TyArg(T)
+#define _Exists(T, typ) typ
+#define _Pack(var, exists_typ, typ) var
+#define _For_any(T)
+#define _Unpack(T)
+#define _TyVar(T) void
+
+#define event_id int
+#define MAX_CB 10
+
+struct cb_info _For_any(T) {
+    _TyVar(T) *data;
+    void (*cb)(event_id id, _TyVar(T) *data);
+};
+
+struct map_entry {
+    event_id id;
+    _Exists(T, struct cb_info _TyArg(T)) info;
+};
+
+int num_entries = 0;
+struct map_entry cb_map[MAX_CB];
+
+_For_any(T) void reg_cb(event_id id, struct cb_info _TyArg(T) info) {
+    _Exists(A, struct cb_info _TyArg(A)) opaque_info = _Pack(info, _Exists(A, struct cb_info _TyArg(A)), T);
+    struct map_entry entry;
+    entry.id = id;
+    entry.info = opaque_info;
+    cb_map[num_entries] = entry;
+    num_entries += 1;
+}
+
+void handle(event_id id) {
+    for (int i = 0; i < num_entries; i++) {
+        if (cb_map[i].id == id) {
+            _Unpack (T) struct cb_info _TyArg(T) cb_inf = cb_map[i].info;
+            cb_inf.cb(id, cb_inf.data);
+        }
+    }
+}
+```
+becomes
+```
+struct cb_info {
+    void *data;
+    void (*cb)(int id, void *data);
+};
+
+struct map_entry {
+    int id;
+    struct cb_info info;
+};
+
+int num_entries = 0;
+struct map_entry cb_map[10];
+
+ void reg_cb(int id, struct cb_info info) {
+    struct cb_info opaque_info = info;
+    struct map_entry entry;
+    entry.id = id;
+    entry.info = opaque_info;
+    cb_map[num_entries] = entry;
+    num_entries += 1;
+}
+
+void handle(int id) {
+    for (int i = 0; i < num_entries; i++) {
+        if (cb_map[i].id == id) {
+            struct cb_info cb_inf = cb_map[i].info;
+            cb_inf.cb(id, cb_inf.data);
+        }
+    }
+}
+```
 
 # Bounds annotations
 
