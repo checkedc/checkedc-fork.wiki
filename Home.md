@@ -1,7 +1,8 @@
 # Welcome
 
 Welcome to the Wiki for the Secure Software Development Project (SSDP) fork of Checked C.
-We have created the SSDP fork to continue development of Checked C.
+Checked C was [created by Microsoft](https://www.microsoft.com/en-us/research/project/checked-c/), but 
+Microsoft has stopped development work on Checked C. We created the SSDP fork to continue development of Checked C.
 
 The goal of the SSDP fork of Checked C is
 to improve system programming by making fundamental improvements to C, the most
