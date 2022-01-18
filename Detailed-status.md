@@ -112,7 +112,7 @@ struct S {
 ### Design news
 * The span type has been removed from version 0.6 of the language extension design.   The span types seems more like a library type than a fundamental concept of the Checked C extension. We may decide to add it back in the future.  For now, we have removed it until the need becomes clearer.
 * The address-of operator in checked scopes now produces an array_ptr type, not a ptr type.    Using a ptr type requires that the resulting pointer value be in bounds.   However, &(a[i]) is equivalent to &(*(a+i)), which the same as (a + i).  This is no requirement that a + i produce an in-bounds pointer.
-* David Tarditi wrote an initial [proposal](https://github.com/Microsoft/checkedc/issues/137)for adding nullable pointer to the Checked C extension.  This would reduce the number of required dynamic checks.  We decided to postpone further work on this in favor of getting a working compiler with runtime checking and until we had performance data to support adding this.
+* David Tarditi wrote an initial [proposal](https://github.com/secure-sw-dev/checkedc/issues/137)for adding nullable pointer to the Checked C extension.  This would reduce the number of required dynamic checks.  We decided to postpone further work on this in favor of getting a working compiler with runtime checking and until we had performance data to support adding this.
 
 ### Project news
 * Sam Elliott finished his internship at MSR on April 7th and returned to Ras Bodik’s group at the University of Washington.

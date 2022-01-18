@@ -23,7 +23,7 @@ what is expected in the context where it is used.   Informally, if an unchecked
 type is expected, the type is the original (unchecked) type.  If a checked type is
 expected, the type in the bounds-safe interface is used.  We describe the precise
 rules for what type in this 
-[section](https://github.com/Microsoft/checkedc/wiki/Bounds-safe-interfaces#rules-for-typing-in-unchecked-scopes).
+[section](https://github.com/secure-sw-dev/checkedc/wiki/Bounds-safe-interfaces#rules-for-typing-in-unchecked-scopes).
 
 # Writing bounds-safe interfaces
 
@@ -163,7 +163,7 @@ with type-safe constructs.
 # Rules for typing in unchecked scopes
 
 In the Checked C extension, implicit conversions between different kinds of pointer types
-are [allowed](https://github.com/Microsoft/checkedc/wiki/Conversion-operations)
+are [allowed](https://github.com/secure-sw-dev/checkedc/wiki/Conversion-operations)
 at assignments, function calls, and return statements.
 
 ## Unchecked to checked conversions

@@ -1,12 +1,12 @@
 # Summary
 
 The Checked C extension adds new array and pointer types.   The new types include:
-* [Single](https://github.com/Microsoft/checkedc/wiki/New-pointer-and-array-types#checked-single-dimensional-arrays) and
-[multi-dimensional](https://github.com/Microsoft/checkedc/wiki/New-pointer-and-array-types#checked-multi-dimensional-arrays) arrays with bounds checking.  These are specified by placing the keyword `_Checked` before the dimension of the array.  For example, `int x _Checked[10]` declares a 10-element integer array with bounds checking.
-* The [`_Ptr` type](https://github.com/Microsoft/checkedc/wiki/New-pointer-and-array-types#pointer-types-without-pointer-arithmetic) for pointers to single objects.  Pointer arithmetic is not allowed on these types.  For example, `_Ptr<int> p` declares a pointer to a single object.
-* The [`_Array_ptr` type](https://github.com/Microsoft/checkedc/wiki/New-pointer-and-array-types#pointer-types-with-pointer-arithmetic)
+* [Single](https://github.com/secure-sw-dev/checkedc/wiki/New-pointer-and-array-types#checked-single-dimensional-arrays) and
+[multi-dimensional](https://github.com/secure-sw-dev/checkedc/wiki/New-pointer-and-array-types#checked-multi-dimensional-arrays) arrays with bounds checking.  These are specified by placing the keyword `_Checked` before the dimension of the array.  For example, `int x _Checked[10]` declares a 10-element integer array with bounds checking.
+* The [`_Ptr` type](https://github.com/secure-sw-dev/checkedc/wiki/New-pointer-and-array-types#pointer-types-without-pointer-arithmetic) for pointers to single objects.  Pointer arithmetic is not allowed on these types.  For example, `_Ptr<int> p` declares a pointer to a single object.
+* The [`_Array_ptr` type](https://github.com/secure-sw-dev/checkedc/wiki/New-pointer-and-array-types#pointer-types-with-pointer-arithmetic)
 for pointers to elements of arrays.  Pointer arithmetic is allowed on these types. When `_Array_ptr` pointers are used to access memory, they are bounds checked and checked for non-nullness. Programmers must declare the bounds of `_Array_ptr` variables to be able to use them to access memory.  The compiler constructs bounds for `_Array_ptr` typed expressions based on the bounds for variables.
-* The [`_Nt_array_ptr` type](https://github.com/Microsoft/checkedc/wiki/New-pointer-and-array-types#pointers-to-null-terminated-arrays) for pointers to elements of [null-terminated arrays](https://github.com/Microsoft/checkedc/wiki/New-pointer-and-array-types#pointers-to-null-terminated-arrays).  These are similar to `_Array_ptr` types, with two differences.  The element just beyond the declared bounds can be read or have a zero written to it.  If the element is non-null, the bounds for the pointer can be widened by 1 element.
+* The [`_Nt_array_ptr` type](https://github.com/secure-sw-dev/checkedc/wiki/New-pointer-and-array-types#pointers-to-null-terminated-arrays) for pointers to elements of [null-terminated arrays](https://github.com/secure-sw-dev/checkedc/wiki/New-pointer-and-array-types#pointers-to-null-terminated-arrays).  These are similar to `_Array_ptr` types, with two differences.  The element just beyond the declared bounds can be read or have a zero written to it.  If the element is non-null, the bounds for the pointer can be widened by 1 element.
 
 # Checked single-dimensional arrays
 

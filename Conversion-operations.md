@@ -57,7 +57,7 @@ _Ptr<int> d = c + 2;
 
 Implicit conversions from checked pointer types to unchecked pointer types are
 allowed only at
-[bounds-safe interfaces](https://github.com/Microsoft/checkedc/wiki/Bounds-safe-interfaces),
+[bounds-safe interfaces](https://github.com/secure-sw-dev/checkedc/wiki/Bounds-safe-interfaces),
 where the expected checked bounds or types have been declared.
 Otherwise they are not allowed.
 
