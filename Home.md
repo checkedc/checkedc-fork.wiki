@@ -60,9 +60,5 @@ benchmarks.
 # Participating
 
 Checked C is an open-source project.  Anyone with time or interest can participate.
-We're happy to have the help!  Just trying out Checked C, reporting bugs, and 
+We're happy to have the help. Just trying out Checked C, reporting bugs, and 
 giving us feedback is helpful.  There are other ways to [contribute](https://github.com/secure-sw-dev/checkedc/blob/master/CONTRIBUTING.md) too.
-
-People from Microsoft, the University of Maryland, the University of Washington, and Samsung have
-been participating in the project.   Some folks are [experimenting](https://github.com/beduino-project/RIOT-POLICE)
-with using Checked C in the [RIOT operating system](http://www.riot-os.org/).
