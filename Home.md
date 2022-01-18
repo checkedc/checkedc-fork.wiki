@@ -1,9 +1,7 @@
 # Welcome
 
 Welcome to the Wiki for the Secure Software Development Project (SSDP) fork of Checked C.
-We have created the SSDP fork to continue development of Checked C.  Checked C originally
-started as a project at Micosoft Research. Micorosft stopped its work on Checked C
-in Septmeber, 2021.  A group of us want to continue further development.
+We have created the SSDP fork to continue development of Checked C.
 
 The goal of the SSDP fork of Checked C is
 to improve system programming by making fundamental improvements to C, the most
