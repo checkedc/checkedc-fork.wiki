@@ -8,8 +8,8 @@ The goal of the SSDP fork of Checked C is
 to improve system programming by making fundamental improvements to C, the most
 widely-used system programming language.  C was invented more than 40 years ago and
 at the time, it was a big step up over assembly code.   As a community, we've learned a lot since
-then.  There is a great opportunity to make improvements that would benefit overall computer 
-security, given howw C is widely used.
+then.  There is a great opportunity to make improvements that benefit overall computer 
+security given how C is widely used.
 
 # The Checked C extension
 
