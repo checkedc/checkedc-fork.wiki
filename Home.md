@@ -59,6 +59,6 @@ benchmarks.
 
 # Participating
 
-Checked C is an open-source project.  Anyone with time or interest can participate.
-We're happy to have the help. Just trying out Checked C, reporting bugs, and 
+The Secure Software Development Project (SSDP) fork pf  Checked C is an open-source project.  Anyone with time or interest
+can participate. We are happy to have the help. Just trying out Checked C, reporting bugs, and 
 giving us feedback is helpful.  There are other ways to [contribute](https://github.com/secure-sw-dev/checkedc/blob/master/CONTRIBUTING.md) too.
