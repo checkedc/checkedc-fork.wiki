@@ -1,4 +1,4 @@
-**Update: this has been implemented and merged as of https://github.com/secure-sw-dev/checkedc-llvm-project/issue/679**
+**Update: this has been implemented and merged as of https://github.com/secure-sw-dev/checkedc-llvm-project/issues/679**
 
 Acknowledgements: Michael Hicks suggested the initial design of existential structs, on which this proposal is based.
 
