@@ -1,4 +1,4 @@
-**Update: this has been implemented and merged as of https://github.com/secure-sw-dev/checkedc-llvm-project/issues/679**
+**Update: this has been implemented and merged as of https://github.com/checkedc/checkedc-llvm-project/issues/679**
 
 Acknowledgements: Michael Hicks suggested the initial design of existential structs, on which this proposal is based.
 
@@ -8,7 +8,7 @@ This design document describes existential types in CheckedC (specifically, exis
 
 ## Example 1: Callbacks
 
-See https://github.com/secure-sw-dev/checkedc/blob/master/tests/exist_types_runtest/callbacks.c
+See https://github.com/checkedc/checkedc/blob/master/tests/exist_types_runtest/callbacks.c
 
 ## Example 2: Abstract Sets
 
@@ -81,7 +81,7 @@ being substituted during the `pack` operation. If needed, we will implement some
 reduce the typing burden on users.
 
 ### Using Existentials (`_Unpack`)
-**This doesn't work in the current implementation because of a couple of bugs. See https://github.com/secure-sw-dev/checkedc-llvm-project/issues/657 for status**
+**This doesn't work in the current implementation because of a couple of bugs. See https://github.com/checkedc/checkedc-llvm-project/issues/657 for status**
 Once we have a value of type `_Exists(T, IntSet<T>)`, how do we use it?
 
 First, note that we _cannot_ access any of `set`'s fields directly:
