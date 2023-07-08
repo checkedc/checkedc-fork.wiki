@@ -1,5 +1,5 @@
-# Tips for Converting Legacy Code
-This document assumes the use of the [SSDP checkedc-clang compiler](https://github.com/secure-sw-dev/checkedc-llvm-project/checkedc-llvm-project). For information on downloading or building the compiler see its repo.
+# Tips for C Code
+This document assumes the use of the [heckedc-clang compiler](https://github.com/checkedc/checkedc-llvm-project). For information on downloading or building the compiler see its repo.
 
 ## Convert included headers first
 Before doing any other conversion, change the included standard library headers to be the checked versions of these headers, e.g. `stdlib_checked.h`. There is a script called `update-includes.py` in the `checked-c-convert` utilities folder that will convert all the standard headers included in a list of input files.
