@@ -5,13 +5,13 @@ June 2023.
 
 # The Checked C extension
 
- Checked C is an opt-in extensionto C that adds bound checkng and type safety.
-This helps programmers write more secure and reiable code.  This Wiki contains an overview
-of the Checked C extension and how to use it, along with suggestions for converting existing C code to Checked C.
-The overview is 
-[here](https://github.com/checkedc/checkedc/wiki/Checked-C-overview).
-The detailed specification is 
-[here](https://github.com/checkedc/checkedc/releases).
+ Checked C is an opt-in extension to C that adds bound checkng and type safety.
+This helps programmers write more secure and reiable code.  This Wiki contains:
+- An [overview](https://github.com/checkedc/checkedc/wiki/Checked-C-overview)
+of the Checked C extension and how to use it.  
+- [Suggestions](https://github.com/checkedc/checkedc/wiki/C-Conversion-Tips) for converting existing C code to Checked C.
+
+A detailed specification is [here](https://github.com/checkedc/checkedc/releases).
 
 # Example code
 
