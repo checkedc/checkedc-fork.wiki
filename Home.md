@@ -18,8 +18,8 @@ The detailed specification is
 - For some simple code, see the
 [samples directory](https://github.com/checkedc/checkedc/tree/master/samples).
 - For some more complicated examples, see our Checked C translations of the
-[Olden](https://github.com/secure-sw-dev/checkedc-llvm-test-suite/tree/master/MultiSource/Benchmarks/Olden)
-and [PtrDist](https://github.com/secure-sw-dev/checkedc-llvm-test-suite/tree/master/MultiSource/Benchmarks/Ptrdist)
+[Olden](https://github.com/checkedc/checkedc-llvm-test-suite/tree/master/MultiSource/Benchmarks/Olden)
+and [PtrDist](https://github.com/checkedc/checkedc-llvm-test-suite/tree/master/MultiSource/Benchmarks/Ptrdist)
 benchmarks.
 - To see some real-world C code that has been converted to Checked C, see
   - The Checked C [fork](https://github.com/Microsoft/checkedc-parson) of the  [parson](https://github.com/kgabis/parson/) JSon parser.
