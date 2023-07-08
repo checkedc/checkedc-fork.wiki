@@ -1,7 +1,7 @@
 # Welcome
 
 Welcome to the Wiki for Checked C!  This Wiki is current and actively maintained as of
-June 2023.
+July 2023.
 
 # The Checked C extension
 
