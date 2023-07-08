@@ -1,19 +1,19 @@
 # New pointer and array types
 
-The Checked C extension adds new checked [pointer](https://github.com/secure-sw-dev/checkedc/wiki/New-pointer-and-array-types#pointer-types-without-pointer-arithmetic)  and
-[array](https://github.com/secure-sw-dev/checkedc/wiki/New-pointer-and-array-types#checked-single-dimensional-arrays)
+The Checked C extension adds new checked [pointer](https://github.com/checkedc/checkedc/wiki/New-pointer-and-array-types#pointer-types-without-pointer-arithmetic)  and
+[array](https://github.com/checkedc/checkedc/wiki/New-pointer-and-array-types#checked-single-dimensional-arrays)
 types to C.   These
 types do not have undefined behavior, unlike existing C pointer and array types.
 Runtime errors such as dereferencing a null pointer or accessing out-of-bounds 
 memory result in signals that stop programs.  For some pointer
-and array types, programmers must [declare](https://github.com/secure-sw-dev/checkedc/wiki/Bounds-declarations) bounds for variables and members with those types to be able to access memory.
+and array types, programmers must [declare](https://github.com/checkedc/checkedc/wiki/Bounds-declarations) bounds for variables and members with those types to be able to access memory.
 
 # Conversions
 
 The Checked C extension provides 
-[implicit](https://github.com/secure-sw-dev/checkedc/wiki/Conversion-operations#implicit-type-conversions)
+[implicit](https://github.com/checkedc/checkedc/wiki/Conversion-operations#implicit-type-conversions)
 and 
-[explicit](https://github.com/secure-sw-dev/checkedc/wiki/Conversion-operations#explicit-type-conversions)
+[explicit](https://github.com/checkedc/checkedc/wiki/Conversion-operations#explicit-type-conversions)
 conversion operations between the different pointer types.
 Implicit conversions must always be provably correct at compile time; they
 cannot be potential points of runtime errors.
@@ -126,20 +126,20 @@ with each other.
 
 These pages describe more about the extension.  For a comprehensive description,
 see the PDF of the 
-[Checked C specification](https://github.com/secure-sw-dev/checkedc/releases).
+[Checked C specification](https://github.com/checkedc/checkedc/releases).
 
-- [New checked pointer and array types](https://github.com/secure-sw-dev/checkedc/wiki/New-pointer-and-array-types)
-- [Bounds declarations](https://github.com/secure-sw-dev/checkedc/wiki/Bounds-declarations)
-- [Conversion operations](https://github.com/secure-sw-dev/checkedc/wiki/Conversion-operations)
-- [Bounds-safe interfaces](https://github.com/secure-sw-dev/checkedc/wiki/Bounds-safe-interfaces)
-- [Checked scopes](https://github.com/secure-sw-dev/checkedc/wiki/Checked-scopes)
-- [Generic functions](https://github.com/secure-sw-dev/checkedc/wiki/Generic-functions)
+- [New checked pointer and array types](https://github.com/checkedc/checkedc/wiki/New-pointer-and-array-types)
+- [Bounds declarations](https://github.com/checkedc/checkedc/wiki/Bounds-declarations)
+- [Conversion operations](https://github.com/checkedc/checkedc/wiki/Conversion-operations)
+- [Bounds-safe interfaces](https://github.com/checkedc/checkedc/wiki/Bounds-safe-interfaces)
+- [Checked scopes](https://github.com/checkedc/checkedc/wiki/Checked-scopes)
+- [Generic functions](https://github.com/checkedc/checkedc/wiki/Generic-functions)
 - Generic structures (to be filled in)
-- [Existential structs](https://github.com/secure-sw-dev/checkedc/wiki/Existential-Structs)
+- [Existential structs](https://github.com/checkedc/checkedc/wiki/Existential-Structs)
 
 # Examples
 
 For some simple code, see the
-[samples directory](https://github.com/secure-sw-dev/checkedc/tree/master/samples).
-For benchmarks and real-world code examples, see our list of [examples](https://github.com/secure-sw-dev/checkedc/wiki#example-code).
+[samples directory](https://github.com/checkedc/checkedc/tree/master/samples).
+For benchmarks and real-world code examples, see our list of [examples](https://github.com/checkedc/checkedc/wiki#example-code).
 
