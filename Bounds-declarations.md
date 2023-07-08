@@ -100,7 +100,7 @@ the statement or `boundled` scope.
 
 The compiler checks statically that declared bounds are
 valid.  The static checking algorithm is described
-in [Bounds declaration checking](https://github.com/secure-sw-dev/checkedc/wiki/Bounds-declarations#bounds-declaration-checking).
+in [Bounds declaration checking](https://github.com/checkedc/checkedc/wiki/Bounds-declarations#bounds-declaration-checking).
 It is not finished
 yet, so currently the compiler issues a warning if it
 cannot prove that bounds are valid.  Eventually the
